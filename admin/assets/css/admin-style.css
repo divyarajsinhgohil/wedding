@@ -1,0 +1,15 @@
+/* Custom Admin Panel Styles for WedEase */
+.brand-link {
+    border-bottom: 1px solid #4b545c;
+}
+.nav-sidebar .nav-link.active {
+    background-color: #c84b6b !important;
+    color: #fff !important;
+}
+.card-maroon-outline {
+    border-top: 3px solid #c84b6b;
+}
+.table td,
+.table th {
+    vertical-align: middle;
+}
