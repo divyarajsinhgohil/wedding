@@ -92,3 +92,18 @@ function ensure_feature_request_tables(PDO $pdo): void
     $addCol('customer_request_items', 'commission_amount', 'DECIMAL(12,2) NOT NULL DEFAULT 0.00 AFTER `commission_percent`');
     $addCol('customer_request_items', 'vendor_response', "ENUM('pending','accepted','rejected') NOT NULL DEFAULT 'pending' AFTER `item_status`");
 }
+
+/**
+ * Creates the site_settings table (website name, logo, contact details, social links)
+ * used by Admin → Website & Contact.
+ */
+function ensure_site_settings_table(PDO $pdo): void
+{
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS `site_settings` (
+            `setting_key` VARCHAR(60) NOT NULL PRIMARY KEY,
+            `setting_value` TEXT NULL,
+            `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB;
+    ");
+}

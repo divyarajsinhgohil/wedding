@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&amp;display=swap');
+      .text { font-family: 'Cinzel', serif; font-weight: 700; fill: #800020; }
+      .gold { stroke: #daa520; stroke-width: 5; fill: none; }
+    </style>
+  </defs>
+  <circle cx="150" cy="150" r="140" class="gold" />
+  <circle cx="150" cy="150" r="130" stroke="#800020" stroke-width="2" fill="none" />
+  <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="100" class="text">A &amp; M</text>
+  <text x="50%" y="75%" dominant-baseline="middle" text-anchor="middle" font-size="20" fill="#daa520" font-family="serif" letter-spacing="2">EST. 2025</text>
+</svg>

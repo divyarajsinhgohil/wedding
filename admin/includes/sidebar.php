@@ -5,8 +5,12 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
     <a href="<?= ADMIN_URL ?>/dashboard.php" class="brand-link text-center">
-        <i class="fas fa-heart text-danger mr-2"></i>
-        <span class="brand-text font-weight-bold"><?= APP_NAME ?> Admin</span>
+        <?php if ($sidebarLogo = site_logo_url()): ?>
+            <img src="<?= e($sidebarLogo) ?>" alt="" class="brand-logo-img mr-2">
+        <?php else: ?>
+            <i class="fas fa-heart text-danger mr-2"></i>
+        <?php endif; ?>
+        <span class="brand-text font-weight-bold"><?= e(setting('site_name')) ?> Admin</span>
     </a>
 
     <!-- Sidebar -->
@@ -112,6 +116,14 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                     <a href="<?= ADMIN_URL ?>/reports/reports.php" class="nav-link <?= $currentPage === 'reports.php' ? 'active' : '' ?>">
                         <i class="nav-icon fas fa-chart-bar"></i>
                         <p>Summary Reports</p>
+                    </a>
+                </li>
+
+                <li class="nav-header">SETTINGS</li>
+                <li class="nav-item">
+                    <a href="<?= ADMIN_URL ?>/settings/settings.php" class="nav-link <?= strpos($_SERVER['PHP_SELF'], '/settings/') !== false ? 'active' : '' ?>">
+                        <i class="nav-icon fas fa-address-card"></i>
+                        <p>Website &amp; Contact</p>
                     </a>
                 </li>
 

@@ -40,6 +40,7 @@ try {
     }
 
     ensure_feature_request_tables($pdo);
+    ensure_site_settings_table($pdo);
 
     // Seed or update Admin account (devanshiba / admin@123)
     $adminPass = password_hash('admin@123', PASSWORD_BCRYPT);

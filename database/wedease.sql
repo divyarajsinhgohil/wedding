@@ -180,6 +180,13 @@ CREATE TABLE IF NOT EXISTS `wishlists` (
     CONSTRAINT `fk_wishlist_vendor` FOREIGN KEY (`vendor_id`) REFERENCES `vendors`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
+-- 10. Website & Contact Settings (key/value, edited in Admin → Website & Contact)
+CREATE TABLE IF NOT EXISTS `site_settings` (
+    `setting_key` VARCHAR(60) NOT NULL PRIMARY KEY,
+    `setting_value` TEXT NULL,
+    `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
 -- Seed 12 Wedding Service Categories (from Implementation Plan Section 5)
 INSERT INTO `categories` (`name`, `slug`, `icon`, `description`, `status`) VALUES
 ('Wedding Venues', 'wedding-venues', 'fas fa-landmark', 'Banquet halls, palaces, resorts, and outdoor lawns for wedding ceremonies.', 'active'),

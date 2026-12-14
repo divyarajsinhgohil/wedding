@@ -1,6 +1,6 @@
     <footer class="main-footer">
-        <strong>Copyright &copy; <?= date('Y') ?> <a href="#"><?= APP_NAME ?></a>.</strong>
-        Wedding Planner &amp; Event Management.
+        <strong>Copyright &copy; <?= date('Y') ?> <a href="#"><?= e(setting('site_name')) ?></a>.</strong>
+        <?= e(setting('site_tagline')) ?>
         <div class="float-right d-none d-sm-inline-block">
             <b>AdminLTE</b> 3.2
         </div>
