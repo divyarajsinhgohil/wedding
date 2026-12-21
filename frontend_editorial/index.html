@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedflow — Indian weddings, beautifully handled</title>
+<meta name="description" content="Plan your Indian wedding with approved vendors for venue, décor, photography, catering, makeup and mehndi. One request, one clear invoice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/hero_couple.webp">
+<style>
+/* =========================================================
+   TOKENS — a printed wedding album.
+   Ivory paper · ink · sindoor red · a little gold.
+   Signature shape: the jharokha arch. Handwriting for notes.
+   ========================================================= */
+:root{
+  --paper:#f5ede1;
+  --paper-2:#ece1cf;
+  --ink:#1d1310;
+  --ink-2:#4a3932;
+  --muted:#7d6a5e;
+  --line:#d8c8b1;
+  --sindoor:#c2331d;
+  --sindoor-2:#e8603f;
+  --maroon:#2c0b11;
+  --gold:#b98a3e;
+  --marigold:#f29a1f;
+
+  --f-display:'Fraunces',Georgia,serif;
+  --f-body:'Manrope',system-ui,sans-serif;
+  --f-deva:'Tiro Devanagari Hindi',serif;
+  --f-hand:'Caveat',cursive;
+
+  --wrap:1280px;
+  --gutter:clamp(20px,4vw,52px);
+  --radius:4px;
+  --arch:999px 999px 0 0;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --ease-io:cubic-bezier(.76,0,.24,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.wrap{width:min(var(--wrap),100% - var(--gutter)*2);margin-inline:auto}
+.deva{font-family:var(--f-deva)}
+.hand{font-family:var(--f-hand);font-weight:600;color:var(--sindoor);line-height:1}
+::selection{background:var(--sindoor);color:var(--paper)}
+
+/* Paper grain — makes flat colour feel printed */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Type */
+.label{display:inline-flex;align-items:baseline;gap:12px;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.label .deva{font-size:1.15rem;letter-spacing:0;text-transform:none;color:var(--sindoor)}
+.h-xl{font-family:var(--f-display);font-weight:350;font-size:clamp(3rem,8.4vw,8rem);line-height:.92;letter-spacing:-.035em;font-variation-settings:"opsz" 144}
+.h-l{font-family:var(--f-display);font-weight:350;font-size:clamp(2.3rem,5.2vw,4.6rem);line-height:1;letter-spacing:-.03em;font-variation-settings:"opsz" 144}
+.h-m{font-family:var(--f-display);font-weight:450;font-size:clamp(1.4rem,2.2vw,1.9rem);line-height:1.15;letter-spacing:-.01em}
+.it{font-style:italic;font-weight:300}
+.red{color:var(--sindoor)}
+.lead{font-size:clamp(1.02rem,1.25vw,1.13rem);color:var(--ink-2);max-width:34em}
+
+/* Buttons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:17px 28px;background:var(--ink);color:var(--paper);border:0;border-radius:var(--radius);font-weight:600;font-size:.95rem;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .4s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--sindoor);transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1;border-radius:inherit}
+.btn:hover::before{transform:none}
+.btn .arr{display:inline-block;transition:transform .4s var(--ease)}
+.btn:hover .arr{transform:translateX(5px)}
+.btn.light{background:var(--paper);color:var(--ink)}
+.btn.light:hover{color:var(--paper)}
+.link{position:relative;display:inline-flex;gap:8px;align-items:center;font-weight:600;padding-bottom:3px}
+.link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:right;transition:transform .5s var(--ease)}
+.link:hover::after{transform:scaleX(0)}
+.link:hover{color:var(--sindoor)}
+
+/* Word-by-word mask reveal */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .1em 0;margin-bottom:-.1em}
+.w > span{display:inline-block;transform:translateY(112%) rotate(4deg);transform-origin:left bottom;transition:transform 1.1s var(--ease)}
+.split.in .w > span{transform:none}
+
+/* Generic reveals */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.mask{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease-io)}
+.mask.in{clip-path:inset(0)}
+.mask-arch{clip-path:inset(100% 0 0 0 round 999px 999px 0 0);transition:clip-path 1.5s var(--ease-io)}
+.mask-arch.in{clip-path:inset(0 0 0 0 round 999px 999px 0 0)}
+[data-par]{overflow:hidden}
+[data-par] img{transform:scale(1.16);will-change:transform}
+
+/* =========================================================
+   LOADER — once per visit, ~1.2s
+   ========================================================= */
+#loader{position:fixed;inset:0;z-index:500;background:var(--maroon);display:grid;place-items:center;transition:clip-path 1s var(--ease-io)}
+#loader.done{clip-path:inset(0 0 100% 0)}
+#loader .mk{display:flex;flex-direction:column;align-items:center;gap:18px;color:#f3e3cc}
+#loader svg{width:54px;height:62px}
+#loader svg path{fill:none;stroke:var(--sindoor-2);stroke-width:1.4;stroke-dasharray:120;stroke-dashoffset:120;animation:drawL 1s var(--ease) forwards}
+#loader .word{overflow:hidden}
+#loader .word span{display:block;font-family:var(--f-display);font-size:2.2rem;letter-spacing:-.02em;transform:translateY(100%);animation:up .9s .35s var(--ease) forwards}
+@keyframes drawL{to{stroke-dashoffset:0}}
+@keyframes up{to{transform:none}}
+
+/* =========================================================
+   HEADER — hides on scroll down, returns on scroll up
+   ========================================================= */
+header{position:fixed;top:0;left:0;right:0;z-index:100;transition:transform .6s var(--ease),background .4s,border-color .4s;border-bottom:1px solid transparent}
+header.solid{background:rgba(245,237,225,.9);backdrop-filter:blur(12px);border-color:var(--line)}
+header.hide{transform:translateY(-100%)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:78px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:1.5rem;letter-spacing:-.01em}
+.brand svg{width:24px;height:28px;color:var(--sindoor)}
+.menu{display:flex;gap:34px;list-style:none;font-size:.92rem;font-weight:500}
+.menu a{position:relative;display:block;overflow:hidden;height:1.5em}
+.menu a span{display:block;transition:transform .45s var(--ease)}
+.menu a span:last-child{color:var(--sindoor)}
+.menu a:hover span{transform:translateY(-100%)}
+.nav-cta{justify-self:end;display:flex;align-items:center;gap:24px}
+.nav-cta .phone{font-size:.88rem;font-weight:600}
+.nav-cta .btn{padding:12px 20px}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;justify-self:end;position:relative;z-index:120}
+.burger span{display:block;width:26px;height:1.5px;background:var(--ink);margin:7px auto;transition:.4s var(--ease)}
+.drawer{position:fixed;inset:0;z-index:90;background:var(--maroon);color:var(--paper);padding:110px var(--gutter) 40px;display:flex;flex-direction:column;clip-path:circle(0 at calc(100% - 44px) 40px);transition:clip-path .8s var(--ease-io)}
+.drawer.open{clip-path:circle(150% at calc(100% - 44px) 40px)}
+.drawer a{font-family:var(--f-display);font-size:clamp(2.2rem,9vw,3rem);line-height:1.25;border-bottom:1px solid rgba(245,237,225,.15);padding:8px 0}
+.drawer .foot{margin-top:auto;font-size:.9rem;color:#cbb59c}
+.burger.x span{background:var(--paper)}
+header.menu-open{background:transparent!important;border-color:transparent!important;backdrop-filter:none;transform:none!important}
+header.menu-open .brand{color:var(--paper)}
+.burger.x span:nth-child(1){transform:translateY(8.5px) rotate(45deg)}
+.burger.x span:nth-child(2){opacity:0}
+.burger.x span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero{padding:118px 0 70px;position:relative}
+.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);align-items:center}
+.hero-copy{grid-column:1 / span 7;position:relative;z-index:3}
+.hero-copy .label{margin-bottom:26px}
+.hero .h-xl{margin-bottom:32px}
+.u{position:relative;display:inline-block}
+.u .squig{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.32em;overflow:visible;pointer-events:none}
+.u .squig path{fill:none;stroke:var(--marigold);stroke-width:5;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.2s .9s var(--ease)}
+.split.in .u .squig path{stroke-dashoffset:0}
+.hero .lead{margin-bottom:40px}
+
+.planner-wrap{position:relative;max-width:690px}
+.planner{display:grid;grid-template-columns:1.1fr 1fr .9fr auto;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
+.planner label{display:flex;flex-direction:column;padding:14px 18px 14px 0;margin-right:18px;border-right:1px solid var(--line);min-width:0;position:relative}
+.planner label:nth-child(3){border-right:0}
+.planner label::after{content:"";position:absolute;left:0;right:18px;bottom:-1px;height:2px;background:var(--sindoor);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.planner label:focus-within::after{transform:scaleX(1)}
+.planner small{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.planner input,.planner select{border:0;background:transparent;padding:4px 0 0;font-size:1rem;font-weight:500;outline:none;width:100%;appearance:none;-webkit-appearance:none}
+.planner input::placeholder{color:var(--ink-2);opacity:.5}
+.planner .btn{align-self:center;margin:10px 0}
+.note-start{position:absolute;right:-6px;top:-74px;width:118px;font-size:1.5rem;transform:rotate(-5deg);text-align:right}
+.note-start svg{width:46px;height:40px;margin:0 30px 0 auto;display:block;overflow:visible}
+.note-start path{fill:none;stroke:var(--sindoor);stroke-width:2;stroke-linecap:round;stroke-dasharray:160;stroke-dashoffset:160;transition:stroke-dashoffset 1s 1.6s var(--ease)}
+.started .note-start path{stroke-dashoffset:0}
+.note-start .t{opacity:0;transition:opacity .6s 1.4s}
+.started .note-start .t{opacity:1}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:22px;font-size:.84rem;color:var(--muted)}
+.facts span::before{content:"✶";color:var(--gold);margin-right:8px}
+
+.hero-visual{grid-column:8 / span 5;position:relative;height:min(78vh,700px);min-height:520px}
+.arch{position:absolute;right:0;top:0;width:86%;height:100%;border-radius:var(--arch);overflow:hidden;background:var(--paper-2)}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.18);transition:opacity 1.6s ease,transform 7s linear}
+.arch img.on{opacity:1;transform:scale(1.02)}
+.arch img:nth-child(1){object-position:52% 40%}
+.arch-count{position:absolute;right:0;bottom:-34px;display:flex;gap:14px;align-items:center;font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.1em}
+.arch-count .bar{width:80px;height:1.5px;background:var(--line);position:relative;overflow:hidden}
+.arch-count .bar i{position:absolute;inset:0;background:var(--sindoor);transform-origin:left;transform:scaleX(0)}
+.arch-count .bar i.run{animation:bar 5.2s linear forwards}
+@keyframes bar{to{transform:scaleX(1)}}
+.inset{position:absolute;left:-12%;bottom:-40px;width:44%;aspect-ratio:4/5;border:10px solid var(--paper);overflow:hidden;z-index:4;box-shadow:0 34px 60px -30px rgba(29,19,16,.5);transition:transform .9s var(--ease),clip-path 1.4s var(--ease-io)}
+.inset img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.stamp{position:absolute;left:4%;top:8%;width:124px;height:124px;z-index:5;transition:transform .9s var(--ease)}
+.stamp svg{position:relative;width:100%;height:100%;animation:turn 24s linear infinite}
+.stamp b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.5rem;color:var(--sindoor)}
+.stamp::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--paper)}
+@keyframes turn{to{transform:rotate(360deg)}}
+.vert{position:absolute;right:-36px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:.68rem;font-weight:700;letter-spacing:.38em;color:var(--sindoor)}
+
+/* =========================================================
+   TICKER — big type, speed follows the scroll
+   ========================================================= */
+.ticker{padding:clamp(26px,4vw,46px) 0;overflow:hidden;border-block:1px solid var(--line);background:var(--paper)}
+.ticker .row{display:flex;width:max-content;will-change:transform}
+.ticker span{font-family:var(--f-display);font-size:clamp(2.6rem,6.4vw,6rem);line-height:1;letter-spacing:-.03em;padding:0 .35em;white-space:nowrap}
+.ticker span.o{color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+.ticker span.i{font-style:italic;font-weight:300;color:var(--sindoor)}
+.ticker b{align-self:center;color:var(--marigold);font-size:clamp(1.4rem,3vw,2.6rem);display:inline-block;animation:turn 8s linear infinite}
+
+/* =========================================================
+   CEREMONIES — index list + photo that follows the cursor
+   ========================================================= */
+.chapters{padding:clamp(90px,10vw,140px) 0 clamp(70px,8vw,110px)}
+.c-head{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.c-head .l{grid-column:1 / span 7}
+.c-head .l .label{margin-bottom:20px}
+.c-head .r{grid-column:9 / span 4}
+.c-head .r p{color:var(--ink-2);margin-bottom:14px}
+.c-head .r .hand{font-size:1.5rem;display:inline-block;transform:rotate(-3deg)}
+.ch-list{list-style:none;position:relative}
+.ch-list::before{content:"";position:absolute;left:0;right:0;top:0;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease-io)}
+.ch-list.in::before{transform:scaleX(1)}
+.ch{display:grid;grid-template-columns:64px 1.25fr .65fr 1.6fr 110px;gap:20px;align-items:center;padding:28px 0;position:relative;isolation:isolate}
+.ch::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease-io)}
+.ch.in::after{transform:scaleX(1)}
+.ch::before{content:"";position:absolute;inset:0;background:var(--paper-2);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:-1}
+.ch:hover::before{transform:scaleY(1)}
+.ch .no{font-family:var(--f-display);font-style:italic;color:var(--muted)}
+.ch .name{font-family:var(--f-display);font-size:clamp(2rem,3.8vw,3.3rem);line-height:1;letter-spacing:-.025em;transition:transform .55s var(--ease),color .3s}
+.ch:hover .name{transform:translateX(14px);color:var(--sindoor);font-style:italic}
+.ch .deva{color:var(--sindoor);font-size:1.15rem}
+.ch p{color:var(--ink-2);font-size:.95rem}
+.ch .when{justify-self:end;font-family:var(--f-hand);font-size:1.35rem;color:var(--muted)}
+.ch .thumb{display:none}
+.follow{position:fixed;left:0;top:0;width:250px;height:310px;pointer-events:none;z-index:60;border-radius:var(--arch);overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.7) rotate(-6deg);transition:opacity .35s,transform .6s var(--ease);box-shadow:0 30px 60px -20px rgba(29,19,16,.55)}
+.follow.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--tilt,0deg))}
+.follow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.15);transition:opacity .4s,transform .8s var(--ease)}
+.follow img.on{opacity:1;transform:none}
+
+/* =========================================================
+   SERVICES — dark spread
+   ========================================================= */
+.services{background:var(--maroon);color:#f1e4d1;padding:clamp(90px,10vw,140px) 0;position:relative;overflow:hidden}
+.services .label{color:#b89d80}
+.services .label .deva{color:var(--sindoor-2)}
+.sv-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter)}
+.sv-media{grid-column:1 / span 5}
+.sv-media .stick{position:sticky;top:110px}
+.sv-media .frame{position:relative;isolation:isolate}
+.sv-media .img{aspect-ratio:4/5.3}
+.sv-media .img img{width:100%;height:100%;object-fit:cover}
+.sv-media .rule{position:absolute;inset:20px -20px -20px 20px;border:1px solid rgba(232,96,63,.5);z-index:-1}
+.sv-media .hand{display:block;margin-top:44px;color:#e9b08c;font-size:1.6rem;transform:rotate(-2deg);max-width:22ch;line-height:1.1}
+.sv-body{grid-column:7 / span 6}
+.sv-body .h-l{margin:22px 0 22px}
+.sv-body .h-l .it{color:var(--sindoor-2)}
+.sv-body .lead{color:#d7c3a9;margin-bottom:48px}
+.sv-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+.sv-list li{position:relative}
+.sv-list li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(241,228,209,.22);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease-io)}
+.sv-list li.in::before{transform:scaleX(1)}
+.sv-list a{display:block;padding:22px 0;position:relative}
+.sv-list h3{font-family:var(--f-display);font-weight:400;font-size:1.45rem;line-height:1.2;display:flex;justify-content:space-between;align-items:center;transition:color .3s}
+.sv-list h3 i{font-style:normal;font-size:1rem;transform:translate(-8px,6px);opacity:0;transition:.4s var(--ease);color:var(--sindoor-2)}
+.sv-list p{font-size:.88rem;color:#b9a28a;margin-top:4px}
+.sv-list a:hover h3{color:var(--sindoor-2)}
+.sv-list a:hover h3 i{opacity:1;transform:none}
+.sv-foot{margin-top:46px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+
+/* =========================================================
+   STATEMENT — pinned; words light up as you scroll
+   ========================================================= */
+.stmt{height:230vh;position:relative;background:var(--ink)}
+.stmt .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;color:#fff}
+.stmt .bg{position:absolute;inset:-6%;background:url(images/sangeet_night.webp) center/cover;transform:scale(1.1);will-change:transform}
+.stmt .pin::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 60%,rgba(29,10,14,.55),rgba(29,10,14,.88))}
+.stmt .wrap{position:relative;z-index:2}
+.stmt blockquote{font-family:var(--f-display);font-weight:300;font-size:clamp(2.1rem,5.4vw,5rem);line-height:1.06;letter-spacing:-.03em;max-width:15em}
+.stmt .sw{opacity:.16;transition:opacity .35s,color .35s}
+.stmt .sw.on{opacity:1}
+.stmt .sw.hl.on{color:#ffb08f;font-style:italic}
+.stmt .sig{margin-top:40px;display:flex;align-items:center;gap:20px;opacity:0;transform:translateY(20px);transition:.8s var(--ease)}
+.stmt .sig.on{opacity:1;transform:none}
+.stmt .sig .hand{color:#ffcfae;font-size:1.9rem;white-space:nowrap}
+.stmt .sig span:last-child{font-size:.9rem;color:#dccab4;max-width:30em}
+
+/* =========================================================
+   PROCESS — numbers fill like ink
+   ========================================================= */
+.process{padding:clamp(90px,10vw,140px) 0}
+.pr-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);align-items:start}
+.pr-intro{grid-column:1 / span 4;position:sticky;top:120px}
+.pr-intro .h-l{margin:20px 0 22px}
+.pr-intro .pic-wrap{position:relative;margin-top:40px;max-width:300px}
+.pr-intro .pic{aspect-ratio:1;border-radius:var(--arch)}
+.pr-intro .pic img{width:100%;height:100%;object-fit:cover}
+.pr-intro .pic-wrap .hand{position:absolute;right:-96px;top:24px;font-size:1.45rem;transform:rotate(8deg);width:110px}
+.steps{grid-column:6 / span 7;list-style:none}
+.step{display:grid;grid-template-columns:160px 1fr;gap:30px;padding:44px 0;position:relative}
+.step::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease-io)}
+.step.in::before{transform:scaleX(1)}
+.step .big{font-family:var(--f-display);font-size:clamp(4.6rem,8vw,7.4rem);line-height:.82;font-weight:300;color:transparent;-webkit-text-stroke:1.2px var(--sindoor);
+  background:linear-gradient(var(--sindoor),var(--sindoor)) left bottom/100% 0% no-repeat;-webkit-background-clip:text;background-clip:text;transition:background-size 1.6s .3s var(--ease-io)}
+.step.in .big{background-size:100% 100%}
+.step h3{font-family:var(--f-display);font-weight:450;font-size:1.65rem;margin-bottom:10px}
+.step p{color:var(--ink-2)}
+.step .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.step .tags span{font-size:.78rem;padding:5px 13px;border:1px solid var(--line);border-radius:30px;color:var(--ink-2);transition:.3s}
+.step:hover .tags span{border-color:var(--sindoor);color:var(--sindoor)}
+
+/* =========================================================
+   ALBUM — pinned horizontal scroll on desktop
+   ========================================================= */
+.album{position:relative;background:var(--paper-2)}
+.album .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.album .track{display:flex;align-items:center;gap:clamp(30px,4vw,60px);padding:0 max(var(--gutter),calc((100vw - var(--wrap))/2));will-change:transform}
+.a-intro{flex:0 0 min(440px,80vw)}
+.a-intro .h-l{margin:20px 0 20px}
+.a-intro p{color:var(--ink-2);margin-bottom:24px}
+.a-intro .hint{display:flex;align-items:center;gap:14px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.a-intro .hint i{width:50px;height:1px;background:currentColor;position:relative;overflow:hidden}
+.a-intro .hint i::after{content:"";position:absolute;inset:0;background:var(--sindoor);animation:hint 1.8s var(--ease-io) infinite}
+@keyframes hint{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.shot{flex:0 0 auto;position:relative}
+.shot .ph{overflow:hidden;background:var(--paper)}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.shot:hover img{transform:scale(1.06)}
+.shot .cap{font-family:var(--f-hand);font-size:1.5rem;color:var(--ink-2);margin-top:12px;display:flex;gap:10px;align-items:baseline}
+.shot .cap b{font-family:var(--f-body);font-size:.7rem;letter-spacing:.16em;color:var(--sindoor);font-weight:700}
+.s1 .ph{width:min(46vh,420px);height:64vh}
+.s2 .ph{width:min(58vh,560px);height:46vh;margin-top:14vh}
+.s3 .ph{width:min(40vh,380px);height:56vh;border-radius:var(--arch)}
+.s4 .ph{width:min(52vh,500px);height:52vh;margin-bottom:10vh}
+.s5 .ph{width:min(44vh,420px);height:62vh}
+.s6 .ph{width:min(60vh,600px);height:44vh;margin-top:10vh}
+.shot.tape::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:26px;background:rgba(242,154,31,.4);transform:translateX(-50%) rotate(-4deg);z-index:2}
+.a-end{flex:0 0 min(380px,80vw);padding-right:4vw}
+.a-end .h-m{margin-bottom:22px}
+
+/* =========================================================
+   TWO DOORS
+   ========================================================= */
+.doors{display:grid;grid-template-columns:1fr 1fr}
+.door{padding:clamp(70px,8vw,120px) clamp(24px,6vw,90px);position:relative;overflow:hidden}
+.door.c{background:var(--sindoor);color:#fff4e8}
+.door.v{background:var(--paper)}
+.door .label{color:inherit;opacity:.8;margin-bottom:22px}
+.door .label .deva{color:inherit}
+.door h2{font-family:var(--f-display);font-weight:350;font-size:clamp(2rem,3.6vw,3.1rem);line-height:1.03;letter-spacing:-.025em;margin-bottom:18px;max-width:12em}
+.door p{max-width:28em;margin-bottom:34px;opacity:.9}
+.door .ghost{position:absolute;right:-50px;bottom:-70px;width:280px;height:330px;border:1.5px solid currentColor;border-radius:var(--arch);opacity:.16;transition:transform 1s var(--ease)}
+.door .ghost + .ghost{right:-10px;bottom:-110px;width:200px;height:260px}
+.door:hover .ghost{transform:translateY(-24px) scale(1.04)}
+.door.c .btn{background:var(--paper);color:var(--ink)}
+.door.c .btn::before{background:var(--ink)}
+.door.c .btn:hover{color:var(--paper)}
+
+/* =========================================================
+   FINAL
+   ========================================================= */
+.final{padding:clamp(100px,12vw,170px) 0;text-align:center;position:relative;overflow:hidden}
+.final .deva{color:var(--sindoor);font-size:1.2rem;letter-spacing:.2em;display:block;margin-bottom:24px}
+.final .h-xl{max-width:11em;margin:0 auto 44px}
+.final .row{display:flex;gap:28px;justify-content:center;align-items:center;flex-wrap:wrap}
+.final .flower{position:absolute;width:clamp(120px,16vw,220px);height:clamp(120px,16vw,220px);opacity:.9}
+.final .flower.a{left:1.5%;top:5%;animation:turn 40s linear infinite}
+.final .flower.b{right:5%;bottom:12%;width:clamp(80px,10vw,140px);height:clamp(80px,10vw,140px);animation:turn 30s linear infinite reverse}
+.final > .hand{position:absolute;right:20%;bottom:16%;font-size:1.6rem;transform:rotate(-5deg)}
+
+footer{background:var(--ink);color:#cdbfae;padding:80px 0 28px;font-size:.92rem;overflow:hidden}
+.f-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:var(--gutter);padding-bottom:50px;border-bottom:1px solid #3a2c26}
+.f-top .brand{color:var(--paper);margin-bottom:18px}
+.f-top .brand svg{color:var(--sindoor-2)}
+.f-top h4{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#8f7d70;margin-bottom:18px;font-weight:700}
+.f-top ul{list-style:none;display:grid;gap:10px}
+.f-top a{transition:color .3s}
+.f-top a:hover{color:#fff}
+.f-big{font-family:var(--f-display);font-size:clamp(4rem,19vw,17rem);line-height:.8;letter-spacing:-.05em;color:#2b1f1a;padding-top:36px;white-space:nowrap;user-select:none;display:flex}
+.f-big span{display:inline-block;transition:transform .6s var(--ease),color .4s}
+.f-big span:hover{transform:translateY(-14px);color:var(--sindoor)}
+.f-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;font-size:.8rem;color:#8f7d70}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width:1180px){ .note-start{display:none} }
+@media (max-width:1080px){
+  .menu{gap:22px}
+  .nav-cta .phone{display:none}
+  .hero-copy{grid-column:1 / span 12}
+  .hero-visual{grid-column:2 / span 10;margin-top:30px;height:600px}
+  .c-head .l,.c-head .r{grid-column:1 / span 12}
+  .ch{grid-template-columns:50px 1.2fr .6fr 1.5fr}
+  .ch .when{display:none}
+  .sv-media{grid-column:1 / span 12}
+  .sv-media .stick{position:relative;top:0;max-width:520px}
+  .sv-body{grid-column:1 / span 12;margin-top:50px}
+  .pr-intro{grid-column:1 / span 12;position:relative;top:0}
+  .pr-intro .pic-wrap{display:none}
+  .steps{grid-column:1 / span 12;margin-top:20px}
+}
+@media (max-width:860px){
+  .menu,.nav-cta{display:none}
+  .burger{display:block}
+  .nav{grid-template-columns:1fr auto;height:70px}
+  .hero{padding-top:100px}
+  .planner{grid-template-columns:1fr 1fr}
+  .planner label:nth-child(2){border-right:0}
+  .planner label:nth-child(3){grid-column:1 / -1;border-top:1px solid var(--line)}
+  .planner .btn{grid-column:1 / -1;justify-content:center;margin:14px 0}
+  .ch{grid-template-columns:40px 1fr auto;row-gap:6px;padding:22px 0}
+  .ch p{grid-column:2 / -1}
+  .ch .deva{justify-self:end}
+  .ch .thumb{display:block;grid-column:2 / -1;height:190px;overflow:hidden;margin-top:10px}
+  .ch .thumb img{width:100%;height:100%;object-fit:cover}
+  .follow{display:none}
+  .sv-list{grid-template-columns:1fr}
+  .step{grid-template-columns:96px 1fr;gap:18px}
+  .stmt{height:auto}
+  .stmt .pin{position:relative;height:auto;min-height:90vh;padding:90px 0}
+  .stmt .sw{opacity:1}
+  .stmt .sw.hl{color:#ffb08f;font-style:italic}
+  .stmt .sig{opacity:1;transform:none;flex-direction:column;align-items:flex-start}
+  .album .pin{position:relative;height:auto;padding:90px 0;display:block}
+  .album .track{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);padding-bottom:20px;transform:none!important;align-items:flex-start;scrollbar-width:none}
+  .album .track::-webkit-scrollbar{display:none}
+  .shot,.a-intro,.a-end{scroll-snap-align:start}
+  .s1 .ph,.s2 .ph,.s3 .ph,.s4 .ph,.s5 .ph,.s6 .ph{width:72vw;height:92vw;margin:0}
+  .s2 .ph,.s6 .ph{height:56vw}
+  .a-intro .hint{display:none}
+  .doors{grid-template-columns:1fr}
+  .final .flower.a{left:-30px;top:6%}
+  .final > .hand{display:none}
+  .f-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .hero-visual{grid-column:1 / span 12;height:480px;min-height:0}
+  .arch{width:100%}
+  .inset{left:-2%;width:44%;bottom:-30px;border-width:6px}
+  .vert{display:none}
+  .stamp{width:92px;height:92px;left:auto;right:4%;top:4%}
+  .arch-count{bottom:-30px}
+  .step .big{font-size:4rem}
+  .f-top{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.mask,.mask-arch{opacity:1;transform:none;clip-path:none}
+  .w > span{transform:none}
+  #loader{display:none}
+  .stmt .sw{opacity:1}
+  .step .big{background-size:100% 100%}
+}
+</style>
+</head>
+<body class="lock">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arch" viewBox="0 0 26 30"><path d="M2 29V13C2 6.5 7 2 13 2s11 4.5 11 11v16M7 29V14c0-3.5 2.6-6.5 6-6.5s6 3 6 6.5v15" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="marigold" viewBox="0 0 100 100">
+    <g fill="none" stroke="#f29a1f" stroke-width="1.4" stroke-linecap="round">
+      <path d="M50 50c-6-14-2-30 0-38 2 8 6 24 0 38zM50 50c6 14 2 30 0 38-2-8-6-24 0-38zM50 50c14-6 30-2 38 0-8 2-24 6-38 0zM50 50c-14 6-30 2-38 0 8-2 24-6 38 0z"/>
+      <path d="M50 50c-11-10-14-26-14-34 5 6 14 20 14 34zM50 50c11 10 14 26 14 34-5-6-14-20-14-34zM50 50c10-11 26-14 34-14-6 5-20 14-34 14zM50 50c-10 11-26 14-34 14 6-5 20-14 34-14z" stroke="#c2331d" opacity=".7"/>
+      <circle cx="50" cy="50" r="6" stroke="#b98a3e"/>
+    </g>
+  </symbol>
+</svg>
+
+<div id="loader" aria-hidden="true">
+  <div class="mk">
+    <svg viewBox="0 0 26 30"><path d="M2 29V13C2 6.5 7 2 13 2s11 4.5 11 11v16M7 29V14c0-3.5 2.6-6.5 6-6.5s6 3 6 6.5v15"/></svg>
+    <div class="word"><span>Wedflow</span></div>
+  </div>
+</div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Wedflow home"><svg><use href="#arch"/></svg>Wedflow</a>
+    <ul class="menu">
+      <li><a href="#chapters"><span>Ceremonies</span><span>Ceremonies</span></a></li>
+      <li><a href="#services"><span>Services</span><span>Services</span></a></li>
+      <li><a href="#process"><span>How it works</span><span>How it works</span></a></li>
+      <li><a href="#album"><span>Album</span><span>Album</span></a></li>
+      <li><a href="../vendor/login.php"><span>For vendors</span><span>For vendors</span></a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="phone" href="tel:+919876543210">+91 98765 43210</a>
+      <a class="btn" href="../index.php">Plan my wedding</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="drawer" id="drawer" aria-label="Mobile">
+  <a href="#chapters">Ceremonies</a>
+  <a href="#services">Services</a>
+  <a href="#process">How it works</a>
+  <a href="#album">Album</a>
+  <a href="../vendor/login.php">For vendors</a>
+  <a href="../index.php" style="color:#ffb08f;font-style:italic">Plan my wedding →</a>
+  <p class="foot">+91 98765 43210 · hello@wedflow.in</p>
+</nav>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="label rv"><span class="deva">शुभ विवाह</span> Wedding planning · Gujarat</p>
+      <h1 class="h-xl split" id="heroH">Every ritual, <span class="u"><span class="it red">beautifully</span><svg class="squig" viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M4 18c40-12 80-14 120-6s70 10 110 2 44-10 62-8"/></svg></span> handled.</h1>
+      <p class="lead rv">From the first haldi to the last vidaai. Tell us your date, city and guests — we bring approved vendors for each part of the wedding, and one clear invoice for all of it.</p>
+
+      <div class="planner-wrap rv">
+        <form class="planner" action="../index.php" method="get" aria-label="Start planning">
+          <label><small>Wedding date</small><input type="date" name="date" id="pDate"></label>
+          <label><small>City</small><input type="text" name="city" placeholder="Rajkot"></label>
+          <label><small>Guests</small>
+            <select name="guests"><option>100–300</option><option>Up to 100</option><option>300–600</option><option>600+</option></select>
+          </label>
+          <button class="btn" type="submit">Start <span class="arr">→</span></button>
+        </form>
+        <div class="note-start hand" aria-hidden="true">
+          <span class="t">start here!</span>
+          <svg viewBox="0 0 46 40"><path d="M36 3c-10 6-16 18-14 33M22 36l-7-8M22 36l8-6"/></svg>
+        </div>
+      </div>
+      <div class="facts rv"><span>12 service categories</span><span>Approved vendors only</span><span>Invoice you can share on WhatsApp</span></div>
+    </div>
+
+    <div class="hero-visual" id="heroVis">
+      <div class="arch mask-arch" id="heroArch">
+        <img class="on" src="images/hero_couple.webp" alt="Bride and groom holding hands in a palace garden" fetchpriority="high">
+        <img src="images/wedding_ceremony.webp" alt="Couple at the pheras under a red mandap">
+        <img src="images/haldi_ceremony.webp" alt="Laughing family at a haldi ceremony">
+      </div>
+      <div class="arch-count"><span id="slideNo">01</span><span class="bar"><i id="slideBar"></i></span><span>03</span></div>
+      <figure class="inset mask" id="inset"><img src="images/bride_portrait.webp" alt="Smiling bride with mehndi and kundan jewellery"></figure>
+      <div class="stamp" id="stamp" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><defs><path id="circ" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
+          <text font-family="Manrope" font-size="8.4" font-weight="700" letter-spacing="3.1" fill="#1d1310"><textPath href="#circ">SAAT PHERE ✶ SAAT VACHAN ✶ </textPath></text>
+        </svg>
+        <b>✶</b>
+      </div>
+      <span class="vert">SHUBH VIVAH · MMXXVI</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="row" id="tick">
+    <span>Venues</span><b>✶</b><span class="i">mandap décor</span><b>✶</b><span class="o">Photography</span><b>✶</b><span>Catering</span><b>✶</b><span class="i">bridal makeup</span><b>✶</b><span class="o">Mehndi</span><b>✶</b><span>Dhol &amp; shehnai</span><b>✶</b>
+    <span>Venues</span><b>✶</b><span class="i">mandap décor</span><b>✶</b><span class="o">Photography</span><b>✶</b><span>Catering</span><b>✶</b><span class="i">bridal makeup</span><b>✶</b><span class="o">Mehndi</span><b>✶</b><span>Dhol &amp; shehnai</span><b>✶</b>
+  </div>
+</div>
+
+<!-- ============ CEREMONIES ============ -->
+<section class="chapters" id="chapters">
+  <div class="wrap">
+    <div class="c-head">
+      <div class="l">
+        <p class="label rv"><span class="deva">संस्कार</span> The ceremonies</p>
+        <h2 class="h-l split">Not one day. <span class="it">Six</span> of them.</h2>
+      </div>
+      <div class="r rv">
+        <p>Each function needs different people — a mehndi artist, a dhol team, a mandap decorator, a caterer for five hundred. We plan every one of them.</p>
+        <span class="hand">hover a ceremony ↓</span>
+      </div>
+    </div>
+    <ol class="ch-list" id="chList">
+      <li class="ch" data-img="images/haldi_ceremony.webp"><span class="no">i.</span><span class="name">Haldi</span><span class="deva">हल्दी</span><p>Turmeric, marigolds and a dhol in the courtyard.</p><span class="when">morning</span><div class="thumb"><img src="images/haldi_ceremony.webp" alt="Haldi ceremony" loading="lazy"></div></li>
+      <li class="ch" data-img="images/bride_portrait.webp"><span class="no">ii.</span><span class="name">Mehndi</span><span class="deva">मेहंदी</span><p>Bridal henna, folk songs and an afternoon for the women of the family.</p><span class="when">afternoon</span><div class="thumb"><img src="images/bride_portrait.webp" alt="Bride with mehndi" loading="lazy"></div></li>
+      <li class="ch" data-img="images/sangeet_night.webp"><span class="no">iii.</span><span class="name">Sangeet</span><span class="deva">संगीत</span><p>Garba, dandiya and choreographed family performances.</p><span class="when">late night</span><div class="thumb"><img src="images/sangeet_night.webp" alt="Sangeet night" loading="lazy"></div></li>
+      <li class="ch" data-img="images/groom_portrait.webp"><span class="no">iv.</span><span class="name">Baraat</span><span class="deva">बारात</span><p>The groom's procession, with safa, ghodi and band.</p><span class="when">evening</span><div class="thumb"><img src="images/groom_portrait.webp" alt="Groom in safa" loading="lazy"></div></li>
+      <li class="ch" data-img="images/wedding_ceremony.webp"><span class="no">v.</span><span class="name">Pheras</span><span class="deva">सात फेरे</span><p>Seven rounds around the sacred fire, under the mandap.</p><span class="when">the muhurat</span><div class="thumb"><img src="images/wedding_ceremony.webp" alt="Pheras under the mandap" loading="lazy"></div></li>
+      <li class="ch" data-img="images/reception_party.webp"><span class="no">vi.</span><span class="name">Reception</span><span class="deva">स्वागत</span><p>Vidaai in the morning, a grand dinner for the new couple at night.</p><span class="when">final day</span><div class="thumb"><img src="images/reception_party.webp" alt="Reception hall" loading="lazy"></div></li>
+    </ol>
+  </div>
+  <div class="follow" id="follow" aria-hidden="true"></div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="wrap sv-grid">
+    <div class="sv-media">
+      <div class="stick">
+        <div class="frame">
+          <div class="img mask" data-par><img src="images/wedding_ceremony.webp" alt="Couple at the pheras under a red and gold mandap" loading="lazy"></div>
+          <span class="rule"></span>
+        </div>
+        <span class="hand rv">the mandap, the priest, the flowers, the lights = four vendors, one booking</span>
+      </div>
+    </div>
+    <div class="sv-body">
+      <p class="label rv"><span class="deva">सेवा</span> Services</p>
+      <h2 class="h-l split">Pick what you need. <span class="it">Skip</span> what you don't.</h2>
+      <p class="lead rv">Each service is matched to an approved vendor, priced up front, and tracked in one place — so nothing falls between two phone calls.</p>
+      <ul class="sv-list">
+        <li class="rv"><a href="../book.php"><h3>Venues <i>↗</i></h3><p>Palaces, lawns, farmhouses, banquet halls.</p></a></li>
+        <li class="rv"><a href="../book.php"><h3>Décor &amp; mandap <i>↗</i></h3><p>Floral, stage, entry and lighting.</p></a></li>
+        <li class="rv"><a href="../book.php"><h3>Photography <i>↗</i></h3><p>Candid, traditional, drone and films.</p></a></li>
+        <li class="rv"><a href="../book.php"><h3>Catering <i>↗</i></h3><p>Gujarati thali to live counters.</p></a></li>
+        <li class="rv"><a href="../book.php"><h3>Bridal makeup <i>↗</i></h3><p>HD and airbrush, hair and draping.</p></a></li>
+        <li class="rv"><a href="../book.php"><h3>Mehndi artists <i>↗</i></h3><p>Bridal, Arabic and Rajasthani designs.</p></a></li>
+        <li class="rv"><a href="../book.php"><h3>Music &amp; dhol <i>↗</i></h3><p>DJ, shehnai, dhol and garba bands.</p></a></li>
+        <li class="rv"><a href="../book.php"><h3>Invitations <i>↗</i></h3><p>Printed kankotri and video invites.</p></a></li>
+      </ul>
+      <div class="sv-foot rv">
+        <a class="btn light" href="../index.php">Choose my services <span class="arr">→</span></a>
+        <a class="link" href="../book.php">Book a single vendor →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATEMENT (pinned) ============ -->
+<section class="stmt" id="stmt" aria-label="Our promise">
+  <div class="pin">
+    <div class="bg" id="stmtBg"></div>
+    <div class="wrap">
+      <blockquote id="quote">Your family should be <span>in the photos</span> — not on the phone with the caterer.</blockquote>
+      <div class="sig" id="sig"><span class="hand">— the whole idea</span><span>One plan, approved vendors, and someone else keeping track of the details.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="process" id="process">
+  <div class="wrap pr-grid">
+    <div class="pr-intro">
+      <p class="label rv"><span class="deva">विधि</span> How it works</p>
+      <h2 class="h-l split">Three steps. <span class="it red">One</span> number to call.</h2>
+      <p class="lead rv">No calling twelve vendors. No comparing twelve quotes on WhatsApp.</p>
+      <div class="pic-wrap">
+        <div class="pic mask-arch" data-par><img src="images/haldi_ceremony.webp" alt="Family laughing at a haldi ceremony" loading="lazy"></div>
+        <span class="hand rv">this could be your haldi!</span>
+      </div>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="big">1</span><div class="rv"><h3>Send one request</h3><p>Pick the services you need and add your date, city, guest count and budget range. You get a request code straight away.</p><div class="tags"><span>Date</span><span>City</span><span>Guests</span><span>Budget</span></div></div></li>
+      <li class="step"><span class="big">2</span><div class="rv"><h3>We assign vendors</h3><p>Our team matches each service to an approved vendor and sets a clear price. You get one invoice to print or forward on WhatsApp.</p><div class="tags"><span>Approved vendors</span><span>Fixed prices</span></div></div></li>
+      <li class="step"><span class="big">3</span><div class="rv"><h3>Vendors confirm</h3><p>Each vendor accepts the work assigned to them. You track every booking, your budget and your guest list from your dashboard.</p><div class="tags"><span>Bookings</span><span>Budget</span><span>Guest list</span><span>Checklist</span></div></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ ALBUM (horizontal) ============ -->
+<section class="album" id="album">
+  <div class="pin">
+    <div class="track" id="track">
+      <div class="a-intro">
+        <p class="label"><span class="deva">यादें</span> The album</p>
+        <h2 class="h-l">Moments worth <span class="it red">planning</span> for.</h2>
+        <p>Every photo here is a day someone had to book, confirm and pay for. We keep all of it in one place.</p>
+        <span class="hint"><i></i>keep scrolling</span>
+      </div>
+      <figure class="shot s1 tape"><div class="ph"><img src="images/hero_couple.webp" alt="Couple in a palace garden" loading="lazy"></div><figcaption class="cap"><b>01</b> just before the pheras</figcaption></figure>
+      <figure class="shot s2"><div class="ph"><img src="images/haldi_ceremony.webp" alt="Haldi ceremony" loading="lazy"></div><figcaption class="cap"><b>02</b> haldi — turmeric everywhere</figcaption></figure>
+      <figure class="shot s3"><div class="ph"><img src="images/groom_portrait.webp" alt="Groom portrait" loading="lazy"></div><figcaption class="cap"><b>03</b> the dulha, ready</figcaption></figure>
+      <figure class="shot s4 tape"><div class="ph"><img src="images/sangeet_night.webp" alt="Sangeet night" loading="lazy"></div><figcaption class="cap"><b>04</b> sangeet, 1 am</figcaption></figure>
+      <figure class="shot s5"><div class="ph"><img src="images/bride_portrait.webp" alt="Bride portrait" loading="lazy"></div><figcaption class="cap"><b>05</b> mehndi still drying</figcaption></figure>
+      <figure class="shot s6"><div class="ph"><img src="images/reception_party.webp" alt="Reception hall" loading="lazy"></div><figcaption class="cap"><b>06</b> the reception</figcaption></figure>
+      <div class="a-end">
+        <p class="h-m">Your album starts with one request.</p>
+        <a class="btn" href="../index.php">Plan my wedding <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TWO DOORS ============ -->
+<section class="doors">
+  <div class="door c">
+    <p class="label rv"><span class="deva">परिवार</span> For couples &amp; families</p>
+    <h2 class="split">Plan the whole wedding with one request.</h2>
+    <p class="rv">Pick your services, share your budget, and get approved vendors with a clear invoice.</p>
+    <a class="btn rv" href="../index.php">Plan my wedding <span class="arr">→</span></a>
+    <span class="ghost"></span><span class="ghost"></span>
+  </div>
+  <div class="door v">
+    <p class="label rv"><span class="deva">कारीगर</span> For vendors</p>
+    <h2 class="split">Get wedding work assigned to you.</h2>
+    <p class="rv">Decorators, photographers, caterers and artists — log in to see the jobs assigned to you, then accept or decline.</p>
+    <a class="btn rv" href="../vendor/login.php">Vendor login <span class="arr">→</span></a>
+    <span class="ghost"></span><span class="ghost"></span>
+  </div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section class="final">
+  <svg class="flower a" aria-hidden="true"><use href="#marigold"/></svg>
+  <svg class="flower b" aria-hidden="true"><use href="#marigold"/></svg>
+  <div class="wrap">
+    <span class="deva rv">॥ शुभमस्तु ॥</span>
+    <h2 class="h-xl split">Tell us the date. <span class="it red">We'll handle</span> the rest.</h2>
+    <div class="row rv">
+      <a class="btn" href="../index.php">Plan my wedding <span class="arr">→</span></a>
+      <a class="link" href="https://wa.me/919876543210" target="_blank" rel="noopener">Chat on WhatsApp →</a>
+    </div>
+  </div>
+  <span class="hand" aria-hidden="true">just a date is enough to begin</span>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <a href="#top" class="brand"><svg><use href="#arch"/></svg>Wedflow</a>
+        <p>Indian wedding planning with approved local vendors — from the first haldi to the last vidaai.</p>
+      </div>
+      <div><h4>Plan</h4><ul><li><a href="../index.php">Wedding request</a></li><li><a href="../book.php">Book a vendor</a></li><li><a href="#services">Services</a></li><li><a href="#process">How it works</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="#chapters">Ceremonies</a></li><li><a href="#album">Album</a></li><li><a href="../vendor/login.php">Vendor login</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+919876543210">+91 98765 43210</a></li><li><a href="mailto:hello@wedflow.in">hello@wedflow.in</a></li><li>Rajkot, Gujarat</li><li>Mon–Sat, 10 am – 7 pm</li></ul></div>
+    </div>
+    <div class="f-big" id="fBig" aria-hidden="true">Wedflow</div>
+    <div class="f-bottom"><span>© <span id="yr"></span> Wedflow. All rights reserved.</span><span class="deva">॥ सर्वे भवन्तु सुखिनः ॥</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+  /* ---------- Split headings into masked words ---------- */
+  function split(el) {
+    let i = 0;
+    const walk = node => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            const w = document.createElement('span'); w.className = 'w';
+            const s = document.createElement('span'); s.textContent = part;
+            s.style.transitionDelay = (i++ * 60) + 'ms';
+            w.appendChild(s); frag.appendChild(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName.toLowerCase() !== 'svg') walk(n);
+      });
+    };
+    walk(el);
+  }
+  $$('.split').forEach(split);
+
+  /* ---------- Statement words ---------- */
+  const quote = $('#quote');
+  (function () {
+    const out = [];
+    quote.childNodes.forEach(n => {
+      const hl = n.nodeType === 1;
+      n.textContent.split(/\s+/).filter(Boolean).forEach(t => out.push(`<span class="sw${hl ? ' hl' : ''}">${t}</span>`));
+    });
+    quote.innerHTML = out.join(' ');
+  })();
+  const words = $$('.sw', quote), sig = $('#sig');
+
+  /* ---------- Loader (once per visit) ---------- */
+  let seen = false;
+  try { seen = sessionStorage.getItem('wf-seen') === '1'; sessionStorage.setItem('wf-seen', '1'); } catch (e) {}
+  const loader = $('#loader');
+  let started = false;
+  function start() {
+    if (started) return; started = true;
+    document.body.classList.remove('lock');
+    document.body.classList.add('started');
+    $('#heroH').classList.add('in');
+    $$('.hero .rv').forEach((el, i) => setTimeout(() => el.classList.add('in'), 250 + i * 120));
+    setTimeout(() => $("#heroArch").classList.add('in'), 150);
+    setTimeout(() => $('#inset').classList.add('in'), 600);
+  }
+  if (seen || reduce) { loader.remove(); start(); }
+  else {
+    let gone = false;
+    const go = () => { if (gone) return; gone = true; loader.classList.add('done'); setTimeout(start, 350); setTimeout(() => loader.remove(), 1200); };
+    const t0 = performance.now();
+    const ready = () => setTimeout(go, Math.max(0, 1250 - (performance.now() - t0)));
+    if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
+    setTimeout(go, 3000); // never block longer than 3s
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  // Masked elements are fully clipped, so the browser reports them as invisible.
+  // Watch their parent instead and reveal the masked child.
+  const waiting = new Map();
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    (waiting.get(e.target) || []).forEach(t => {
+      if (t.matches('.rv') && !t.style.transitionDelay) {
+        const sib = [...t.parentElement.children].filter(n => n.matches('.rv'));
+        t.style.transitionDelay = Math.min(sib.indexOf(t), 7) * 80 + 'ms';
+      }
+      t.classList.add('in');
+    });
+    io.unobserve(e.target);
+  }), { threshold: .15, rootMargin: '0px 0px -50px 0px' });
+  $$('.rv, .split, .mask, .mask-arch, .ch, .ch-list, .step').forEach(el => {
+    if (el.closest('.hero')) return;
+    const target = el.matches('.mask, .mask-arch') ? el.parentElement : el;
+    if (!waiting.has(target)) { waiting.set(target, []); io.observe(target); }
+    waiting.get(target).push(el);
+  });
+  $$('.ch').forEach((el, i) => el.style.transitionDelay = i * 90 + 'ms');
+
+  /* ---------- Hero slideshow ---------- */
+  const slides = $$("#heroArch img"), no = $('#slideNo'), bar = $('#slideBar');
+  let cur = 0;
+  const runBar = () => { bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); };
+  if (!reduce) {
+    runBar();
+    setInterval(() => {
+      slides[cur].classList.remove('on');
+      cur = (cur + 1) % slides.length;
+      slides[cur].classList.add('on');
+      no.textContent = '0' + (cur + 1); runBar();
+    }, 5200);
+  }
+
+  /* ---------- Hero mouse depth ---------- */
+  if (fine && !reduce) {
+    const inset = $('#inset'), stamp = $('#stamp');
+    $('.hero').addEventListener('mousemove', e => {
+      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      inset.style.transform = `translate(${x * -26}px, ${y * -20}px)`;
+      stamp.style.transform = `translate(${x * 34}px, ${y * 26}px)`;
+    });
+  }
+
+  /* ---------- Ceremonies: photo follows cursor ---------- */
+  const follow = $('#follow'), list = $('#chList');
+  if (fine && !reduce) {
+    const imgs = {};
+    $$('.ch', list).forEach(row => {
+      const src = row.dataset.img;
+      if (!imgs[src]) { const im = new Image(); im.src = src; im.alt = ''; follow.appendChild(im); imgs[src] = im; }
+      row.addEventListener('mouseenter', () => {
+        Object.values(imgs).forEach(i => i.classList.remove('on'));
+        imgs[src].classList.add('on'); follow.classList.add('on');
+      });
+    });
+    list.addEventListener('mouseleave', () => follow.classList.remove('on'));
+    let x = innerWidth / 2, y = innerHeight / 2, fx = x, fy = y;
+    list.addEventListener('mousemove', e => { x = e.clientX + 160; y = e.clientY; });
+    (function loop() {
+      const dx = x - fx; fx += dx * .13; fy += (y - fy) * .13;
+      follow.style.left = fx + 'px'; follow.style.top = fy + 'px';
+      follow.style.setProperty('--tilt', clamp(dx * .04, -8, 8) + 'deg');
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---------- Mobile drawer ---------- */
+  const burger = $('#burger'), drawer = $('#drawer'), hdr0 = $('#hdr');
+  const toggle = open => {
+    drawer.classList.toggle('open', open); burger.classList.toggle('x', open); hdr0.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : '';
+  };
+  burger.addEventListener('click', () => toggle(!drawer.classList.contains('open')));
+  $$('a', drawer).forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  /* ---------- Scroll-driven effects (one rAF loop) ---------- */
+  const hdr = $('#hdr'), tick = $('#tick'), stmt = $('#stmt'), stmtBg = $('#stmtBg');
+  const album = $('#album'), track = $('#track'), pars = $$('[data-par]');
+  let lastY = scrollY, vel = 0, tx = 0, dir = 1, albumOn = false;
+
+  function sizeAlbum() {
+    albumOn = innerWidth > 860 && !reduce;
+    if (albumOn) album.style.height = (track.scrollWidth - innerWidth + innerHeight) + 'px';
+    else { album.style.height = ''; track.style.transform = ''; }
+  }
+  addEventListener('resize', sizeAlbum); addEventListener('load', sizeAlbum); sizeAlbum();
+
+  function frame() {
+    const y = scrollY, dy = y - lastY; lastY = y;
+    hdr.classList.toggle('solid', y > 20);
+    if (Math.abs(dy) > 4) hdr.classList.toggle('hide', dy > 0 && y > 300 && !drawer.classList.contains('open'));
+
+    if (!reduce) {
+      // ticker: base speed + scroll velocity, flips with scroll direction
+      if (dy !== 0) dir = dy > 0 ? 1 : -1;
+      vel += (Math.abs(dy) * .25 - vel) * .1;
+      tx -= (0.6 + vel) * dir;
+      const half = tick.scrollWidth / 2;
+      if (tx <= -half) tx += half;
+      if (tx > 0) tx -= half;
+      tick.style.transform = `translateX(${tx}px)`;
+
+      // statement words light up
+      const r = stmt.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0 && innerWidth > 860) {
+        const p = clamp(-r.top / (r.height - innerHeight));
+        const n = Math.floor(p * 1.25 * words.length);
+        words.forEach((w, i) => w.classList.toggle('on', i < n));
+        sig.classList.toggle('on', p > .82);
+        stmtBg.style.transform = `scale(${1.1 - p * .08}) translateY(${p * -30}px)`;
+      }
+
+      // album: vertical scroll -> horizontal movement
+      if (albumOn) {
+        const ar = album.getBoundingClientRect();
+        const p = clamp(-ar.top / (ar.height - innerHeight));
+        track.style.transform = `translateX(${-p * (track.scrollWidth - innerWidth)}px)`;
+      }
+
+      // image parallax inside frames
+      pars.forEach(el => {
+        const b = el.getBoundingClientRect();
+        if (b.bottom < 0 || b.top > innerHeight) return;
+        const c = (b.top + b.height / 2 - innerHeight / 2) / innerHeight;
+        el.querySelector('img').style.transform = `scale(1.16) translateY(${c * -40}px)`;
+      });
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ---------- Footer letters lift on hover ---------- */
+  const fb = $('#fBig'); fb.innerHTML = [...fb.textContent].map(c => `<span>${c}</span>`).join('');
+
+  /* ---------- Misc ---------- */
+  $('#pDate').min = new Date().toISOString().split('T')[0];
+  $('#yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
