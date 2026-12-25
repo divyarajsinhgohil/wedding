@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedflow — Indian wedding planning, one calm plan</title>
+<meta name="description" content="Plan your Indian wedding in one place. Pick the services you need, get approved vendors at fixed prices, and share your plan with family.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   WEDFLOW — design tokens
+   Move these to resources/css/app.css when porting to Laravel.
+   ========================================================= */
+:root{
+  --paper:#F6EFE4;      /* ivory base */
+  --paper-2:#EFE4D3;    /* deeper ivory for bands */
+  --ink:#23140F;        /* near-black brown text */
+  --ink-soft:#5E4A40;   /* body copy */
+  --sindoor:#9B1B24;    /* primary — kumkum red */
+  --sindoor-dk:#6E1018;
+  --marigold:#D99A1E;   /* accent */
+  --gold-line:#BFA06A;  /* hairlines */
+  --henna:#2E3A29;      /* rare dark green accent */
+
+  --f-display:"Cormorant", Georgia, serif;
+  --f-body:"Manrope", system-ui, sans-serif;
+  --f-guj:"Noto Serif Gujarati", serif;
+
+  --r:4px;              /* one radius, used everywhere */
+  --wrap:1280px;
+  --gut:clamp(20px,4vw,56px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--marigold);outline-offset:3px}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.eyebrow{font:600 12px/1 var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--sindoor);display:inline-flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.display{font-family:var(--f-display);font-weight:600;line-height:.95;letter-spacing:-.01em;margin:0}
+.display em{font-style:italic;font-weight:500;color:var(--sindoor)}
+.lead{font-size:clamp(16px,1.25vw,18px);color:var(--ink-soft);max-width:52ch}
+
+/* Buttons — one shape, two styles */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:var(--r);font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
+.btn svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-primary{background:var(--sindoor);color:#fff}
+.btn-primary:hover{background:var(--sindoor-dk)}
+.btn-ghost{border-color:var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.link-arrow{font-weight:600;border-bottom:1px solid var(--gold-line);padding-bottom:4px;display:inline-flex;gap:8px;align-items:center}
+.link-arrow:hover{color:var(--sindoor);border-color:var(--sindoor)}
+
+/* Reveal on scroll */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,box-shadow .4s,padding .4s;padding:22px 0}
+.hdr.scrolled{background:rgba(246,239,228,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(35,20,15,.08);padding:12px 0}
+.hdr .wrap{display:flex;align-items:center;gap:40px}
+.brand{display:flex;align-items:center;gap:10px;font:700 26px/1 var(--f-display);letter-spacing:.01em}
+.brand-mark{width:30px;height:30px}
+.nav{display:flex;gap:30px;margin-left:auto;font-size:14px;font-weight:500}
+.nav a{position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--sindoor);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.hdr-cta{display:flex;align-items:center;gap:22px}
+.hdr-cta .btn{padding:12px 20px;font-size:14px}
+.signin{font-size:14px;font-weight:500}
+.burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer;margin-left:auto}
+.burger span{display:block;height:1.5px;background:var(--ink);margin:7px 6px;transition:transform .3s}
+.mnav{position:fixed;inset:0;background:var(--ink);color:var(--paper);z-index:60;display:flex;flex-direction:column;justify-content:center;padding:var(--gut);gap:8px;transform:translateY(-100%);transition:transform .6s var(--ease)}
+.mnav.open{transform:none}
+.mnav a{font:500 44px/1.2 var(--f-display)}
+.mnav .btn{margin-top:28px;align-self:flex-start}
+.mnav-close{position:absolute;top:22px;right:var(--gut);background:none;border:0;color:var(--paper);font-size:14px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero{position:relative;padding:220px 0 90px;min-height:100vh;display:flex;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,80px);align-items:center;width:100%}
+.hero h1{font-size:clamp(54px,7.6vw,118px);margin:26px 0 28px}
+.hero h1 .guj{display:block;font:500 clamp(16px,1.4vw,20px)/1 var(--f-guj);color:var(--marigold);letter-spacing:.04em;margin-bottom:18px}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:38px}
+
+/* Sample plan stub — shows what the product produces */
+.stub{margin-top:54px;display:grid;grid-template-columns:auto 1fr 1fr 1fr;border-top:1px solid var(--gold-line);border-bottom:1px solid var(--gold-line);max-width:560px}
+.stub > div{padding:16px 18px 14px;border-left:1px dashed rgba(191,160,106,.7)}
+.stub > div:first-child{border-left:0;padding-left:0}
+.stub small{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px}
+.stub b{font:600 20px/1.1 var(--f-display)}
+.stub-tag{font:600 10px/1 var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--sindoor);writing-mode:vertical-rl;transform:rotate(180deg);align-self:center}
+
+.hero-art{position:relative;aspect-ratio:4/4.6}
+.arch{position:absolute;right:0;top:0;width:78%;height:88%;border-radius:999px 999px var(--r) var(--r);overflow:hidden;background:var(--paper-2)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:52% 40%;transform:scale(1.08);transition:transform 1.6s var(--ease)}
+.loaded .arch img{transform:scale(1)}
+.arch-line{position:absolute;right:-14px;top:-14px;width:78%;height:88%;border:1px solid var(--gold-line);border-radius:999px 999px var(--r) var(--r);pointer-events:none}
+.inset{position:absolute;left:0;bottom:0;width:44%;aspect-ratio:1;overflow:hidden;border-radius:var(--r);border:8px solid var(--paper);box-shadow:0 30px 60px -30px rgba(35,20,15,.45)}
+.inset img{width:100%;height:100%;object-fit:cover}
+.seal{position:absolute;left:4%;top:5%;width:132px;height:132px;z-index:3;filter:drop-shadow(0 12px 24px rgba(35,20,15,.18));animation:spin 28s linear infinite}
+.seal text{font:600 9.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;fill:var(--ink)}
+.seal-core{position:absolute;z-index:4;left:calc(4% + 46px);top:calc(5% + 46px);width:40px;height:40px;border-radius:50%;background:var(--sindoor);display:grid;place-items:center}
+.seal-core svg{width:18px;height:18px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cap{position:absolute;right:0;bottom:2%;font:italic 500 17px/1.3 var(--f-display);color:var(--ink-soft);text-align:right}
+
+/* =========================================================
+   MARQUEE
+   ========================================================= */
+.marquee{background:var(--ink);color:var(--paper);overflow:hidden;padding:22px 0;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:46px;animation:mq 40s linear infinite;padding-left:46px}
+.marquee span{font:italic 500 clamp(26px,3vw,40px)/1 var(--f-display)}
+.marquee i{font-style:normal;color:var(--marigold);font-size:18px;align-self:center}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* =========================================================
+   CHAPTERS — sticky index + scrolling images
+   ========================================================= */
+.chapters{padding:clamp(90px,12vw,160px) 0}
+.ch-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,110px)}
+.ch-side{position:sticky;top:120px;align-self:start}
+.ch-side h2{font-size:clamp(42px,5vw,72px);margin:22px 0 24px}
+.ch-list{list-style:none;margin:44px 0 0;padding:0;border-top:1px solid rgba(35,20,15,.15)}
+.ch-list li{border-bottom:1px solid rgba(35,20,15,.15)}
+.ch-list a{display:grid;grid-template-columns:44px 1fr auto;align-items:baseline;padding:18px 0;color:rgba(35,20,15,.38);transition:color .4s}
+.ch-list .n{font:600 12px var(--f-body);letter-spacing:.1em}
+.ch-list .t{font:600 30px/1 var(--f-display)}
+.ch-list .g{font:500 15px var(--f-guj)}
+.ch-list li.on a{color:var(--ink)}
+.ch-list li.on .n{color:var(--sindoor)}
+.ch-list li.on .g{color:var(--marigold)}
+
+.ch-items{display:flex;flex-direction:column;gap:clamp(80px,10vw,140px)}
+.ch-item figure{margin:0;position:relative;overflow:hidden;border-radius:var(--r)}
+.ch-item img{width:100%;aspect-ratio:5/4;object-fit:cover;transition:transform 1.2s var(--ease)}
+.ch-item:hover img{transform:scale(1.04)}
+.ch-item:nth-child(even) figure{margin-left:14%}
+.ch-item:nth-child(odd) .ch-body{margin-left:14%}
+.ch-body{margin-top:28px;display:grid;grid-template-columns:auto 1fr;gap:22px;max-width:520px}
+.ch-body .bign{font:italic 500 64px/.8 var(--f-display);color:var(--marigold)}
+.ch-body h3{font:600 30px/1.1 var(--f-display);margin:0 0 8px}
+.ch-body p{margin:0;color:var(--ink-soft)}
+.ch-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ch-tags span{font-size:12px;font-weight:600;padding:5px 10px;border:1px solid var(--gold-line);border-radius:var(--r)}
+
+/* =========================================================
+   SERVICES — list + sticky photo stage
+   ========================================================= */
+.services{background:var(--paper-2);padding:clamp(90px,12vw,150px) 0;position:relative}
+.sv-head{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:60px}
+.sv-head h2{font-size:clamp(42px,5vw,76px);margin-top:22px}
+.sv-body{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,70px);align-items:start}
+.sv-list{border-top:1px solid var(--ink)}
+.sv-row{display:grid;grid-template-columns:56px 1fr 40px;align-items:center;gap:18px;padding:24px 0;border-bottom:1px solid rgba(35,20,15,.18);position:relative;transition:padding .5s var(--ease),color .4s}
+.sv-row::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:0}
+.sv-row > *{position:relative;z-index:1}
+.sv-row .n{font:600 12px var(--f-body);letter-spacing:.12em;color:var(--sindoor);transition:color .4s}
+.sv-row h3{font:600 clamp(26px,2.6vw,38px)/1 var(--f-display);margin:0}
+.sv-row p{margin:0;font-size:14.5px;color:rgba(246,239,228,.72);max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .4s,margin .5s var(--ease)}
+.sv-row .arr{width:40px;height:40px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;transition:transform .5s var(--ease)}
+.sv-row .arr svg{width:14px;height:14px}
+.sv-row.on{color:var(--paper);padding-left:24px;padding-right:24px}
+.sv-row.on::before{transform:scaleY(1)}
+.sv-row.on .n{color:var(--marigold)}
+.sv-row.on p{max-height:60px;opacity:1;margin-top:10px}
+.sv-row.on .arr{transform:rotate(-45deg)}
+.sv-row:not(.on):hover h3{color:var(--sindoor)}
+
+.sv-stage{position:sticky;top:110px}
+.sv-frame{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--ink)}
+.sv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transform:scale(1.12);transition:clip-path 1s cubic-bezier(.7,0,.2,1),transform 1.6s var(--ease)}
+.sv-img.on{clip-path:inset(0 0 0 0);transform:scale(var(--z,1));z-index:2}
+.sv-img.prev{clip-path:inset(0 0 0 0);transform:scale(var(--z,1));z-index:1;transition:none}
+.sv-frame::after{content:"";position:absolute;inset:14px;border:1px solid rgba(246,239,228,.45);border-radius:2px;z-index:3;pointer-events:none}
+.sv-cap{display:flex;align-items:center;gap:14px;margin-top:18px;font:600 12px var(--f-body);letter-spacing:.14em}
+.sv-bar{flex:1;height:1px;background:rgba(35,20,15,.2);position:relative}
+.sv-bar i{position:absolute;left:0;top:-.5px;height:2px;background:var(--sindoor);width:14%;transition:width .8s var(--ease)}
+.sv-name{font:italic 500 26px/1.1 var(--f-display);margin:12px 0 0;height:30px;overflow:hidden}
+.sv-name span{display:block;animation:up .6s var(--ease)}
+@keyframes up{from{transform:translateY(100%);opacity:0}}
+.sv-foot{margin-top:40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--ink-soft);font-size:15px}
+
+/* =========================================================
+   HOW IT WORKS — animated timeline
+   ========================================================= */
+.how{padding:clamp(90px,12vw,160px) 0}
+.how-top{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+.how h2{font-size:clamp(42px,5vw,72px);margin-top:22px;max-width:12ch}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:70px;position:relative}
+.steps::before{content:"";position:absolute;top:36px;left:0;right:0;height:1px;background:var(--gold-line);opacity:.6}
+.steps-fill{position:absolute;top:35.5px;left:0;height:2px;width:0;background:var(--sindoor);transition:width 2.4s cubic-bezier(.65,0,.35,1)}
+.steps.in .steps-fill{width:100%}
+.step{padding-right:30px;position:relative;transition:opacity .6s}
+.step .dot{width:72px;height:72px;border-radius:50%;background:var(--paper);border:1px solid var(--gold-line);display:grid;place-items:center;color:var(--sindoor);position:relative;z-index:1;transition:background .5s,color .5s,border-color .5s,transform .5s var(--ease)}
+.step .dot svg{width:26px;height:26px}
+.step .dot::after{content:"";position:absolute;inset:-9px;border:1px solid var(--sindoor);border-radius:50%;opacity:0}
+.steps.in .step .dot{background:var(--sindoor);color:var(--paper);border-color:var(--sindoor)}
+.steps.in .step:nth-child(3) .dot{transition-delay:.75s}
+.steps.in .step:nth-child(4) .dot{transition-delay:1.25s}
+.steps.in .step:nth-child(5) .dot{transition-delay:1.75s}
+.step small{display:block;margin-top:28px;font:700 11px var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.step h3{font:600 26px/1.15 var(--f-display);margin:8px 0 10px;transition:color .4s}
+.step p{color:var(--ink-soft);margin:0;font-size:15px}
+.step small,.step h3,.step p{transition:opacity .6s,color .4s}
+.steps.cycling .step:not(.cur) :is(small,h3,p){opacity:.45}
+.step.cur h3{color:var(--sindoor)}
+.step.cur .dot{transform:scale(1.06)}
+.step.cur .dot::after{animation:ring 1.8s var(--ease) infinite}
+@keyframes ring{0%{opacity:.7;transform:scale(.85)}100%{opacity:0;transform:scale(1.35)}}
+
+/* =========================================================
+   PLANNER — dark section with live dashboard preview
+   ========================================================= */
+.planner{background:var(--sindoor-dk);color:var(--paper);padding:clamp(90px,12vw,150px) 0;overflow:hidden;position:relative}
+.planner::after{content:"";position:absolute;right:-180px;top:-180px;width:520px;height:520px;border:1px solid rgba(217,154,30,.25);border-radius:50%}
+.pl-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,6vw,90px);align-items:center}
+.planner .eyebrow{color:var(--marigold)}
+.planner h2{font-size:clamp(42px,5vw,72px);margin:22px 0 24px}
+.planner h2 em{color:var(--marigold)}
+.planner .lead{color:rgba(246,239,228,.75)}
+.pl-feats{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.pl-feats li{padding:14px 0;border-bottom:1px solid rgba(246,239,228,.15);display:flex;gap:12px;align-items:center;font-weight:500}
+.pl-feats li::before{content:"";width:6px;height:6px;background:var(--marigold);transform:rotate(45deg)}
+
+.dash{background:var(--paper);color:var(--ink);border-radius:var(--r);box-shadow:0 50px 100px -40px rgba(0,0,0,.6);overflow:hidden;position:relative;z-index:1}
+.dash-bar{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid rgba(35,20,15,.1);font-size:13px}
+.dash-bar b{font:700 18px var(--f-display)}
+.dash-bar .pill{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sindoor);font-weight:700}
+.dash-tabs{display:flex;gap:4px;padding:10px 14px 0;border-bottom:1px solid rgba(35,20,15,.1)}
+.dash-tabs button{background:none;border:0;padding:10px 14px;font-size:13px;font-weight:600;color:var(--ink-soft);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.dash-tabs button.on{color:var(--ink);border-color:var(--sindoor)}
+.dash-panel{padding:24px 22px 26px;display:none;min-height:300px}
+.dash-panel.on{display:block;animation:fade .5s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.bud-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+.bud-total b{font:600 38px/1 var(--f-display)}
+.bud-total span{font-size:13px;color:var(--ink-soft)}
+.bud-row{display:grid;grid-template-columns:110px 1fr 70px;gap:14px;align-items:center;font-size:13.5px;margin:12px 0}
+.bud-track{height:8px;background:var(--paper-2);border-radius:var(--r);overflow:hidden}
+.bud-fill{height:100%;width:0;background:var(--sindoor);transition:width 1.2s var(--ease)}
+.bud-row:nth-child(even) .bud-fill{background:var(--marigold)}
+.bud-row em{font-style:normal;text-align:right;color:var(--ink-soft)}
+.guest{display:grid;grid-template-columns:1fr auto;gap:16px;padding:12px 0;border-bottom:1px solid rgba(35,20,15,.08);font-size:14px;align-items:center}
+.guest small{color:var(--ink-soft)}
+.rsvp{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:var(--r)}
+.rsvp.y{background:#E5EBDD;color:var(--henna)}
+.rsvp.p{background:#F6E6C4;color:#7A5410}
+.chk{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(35,20,15,.08);font-size:14px;cursor:pointer;user-select:none}
+.chk .box{width:20px;height:20px;border:1.5px solid var(--gold-line);border-radius:var(--r);display:grid;place-items:center;flex:none;transition:background .25s,border-color .25s}
+.chk .box svg{width:12px;height:12px;opacity:0;transition:opacity .2s}
+.chk.done .box{background:var(--sindoor);border-color:var(--sindoor)}
+.chk.done .box svg{opacity:1}
+.chk.done span{text-decoration:line-through;color:var(--ink-soft)}
+.chk small{margin-left:auto;color:var(--ink-soft);font-size:12px}
+.dash-note{font-size:11px;color:var(--ink-soft);padding:0 22px 16px;letter-spacing:.04em}
+
+/* =========================================================
+   DUO — couple portraits + vendor invite
+   ========================================================= */
+.duo{padding:clamp(90px,12vw,160px) 0}
+.duo-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center}
+.duo-a{grid-column:1/6;position:relative}
+.duo-a .p1{border-radius:var(--r);overflow:hidden;width:80%}
+.duo-a .p2{border-radius:var(--r);overflow:hidden;width:55%;position:absolute;right:0;bottom:-14%;border:8px solid var(--paper)}
+.duo-a img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.duo-b{grid-column:7/13}
+.duo-b h2{font-size:clamp(40px,4.6vw,68px);margin:22px 0 22px}
+.duo-split{display:grid;grid-template-columns:1fr 1fr;margin-top:44px;border-top:1px solid var(--ink)}
+.duo-split > div{padding:26px 26px 0 0}
+.duo-split > div + div{padding-left:26px;border-left:1px solid rgba(35,20,15,.18)}
+.duo-split h3{font:600 26px/1.1 var(--f-display);margin:0 0 10px}
+.duo-split p{color:var(--ink-soft);font-size:15px;margin:0 0 18px}
+
+/* =========================================================
+   FINAL CTA — quick start form over photo
+   ========================================================= */
+.cta{position:relative;color:var(--paper);overflow:hidden}
+.cta-bg{position:absolute;inset:0}
+.cta-bg img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.cta-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,20,15,.92) 0%,rgba(35,20,15,.72) 50%,rgba(35,20,15,.3) 100%)}
+.cta .wrap{position:relative;padding-top:clamp(100px,13vw,170px);padding-bottom:clamp(100px,13vw,170px)}
+.cta h2{font-size:clamp(46px,6vw,96px);max-width:11ch;margin:22px 0 44px}
+.cta h2 em{color:var(--marigold)}
+.cta .eyebrow{color:var(--marigold)}
+.qs{display:grid;grid-template-columns:repeat(4,1fr) auto;max-width:980px;background:var(--paper);border-radius:var(--r);color:var(--ink)}
+.qs label{display:block;padding:16px 20px;border-right:1px solid rgba(35,20,15,.12)}
+.qs label small{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+.qs input,.qs select{border:0;background:none;width:100%;padding:6px 0 0;font-weight:600;font-size:15px;outline:none}
+.qs .btn{border-radius:0 var(--r) var(--r) 0;padding:0 30px}
+.cta-note{margin-top:20px;font-size:14px;color:rgba(246,239,228,.7)}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.ftr{background:var(--ink);color:rgba(246,239,228,.72);padding:90px 0 36px;font-size:15px}
+.ftr-top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px}
+.ftr .brand{color:var(--paper);font-size:34px}
+.ftr h4{font:600 11px var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--marigold);margin:0 0 18px}
+.ftr ul{list-style:none;margin:0;padding:0}
+.ftr li{margin:10px 0}
+.ftr a:hover{color:var(--paper)}
+.ftr-word{font:italic 500 clamp(70px,15vw,230px)/.8 var(--f-display);color:rgba(246,239,228,.06);margin:70px 0 30px;white-space:nowrap;letter-spacing:-.02em}
+.ftr-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(246,239,228,.12);padding-top:26px;font-size:13px}
+
+/* =========================================================
+   v2 ADDITIONS
+   ========================================================= */
+/* Scroll progress */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--marigold);transform-origin:left;transform:scaleX(0);z-index:70}
+
+/* Toran — marigold garland drawn by JS */
+.toran{position:absolute;left:0;right:0;top:84px;height:90px;pointer-events:none;z-index:1;opacity:0;transform:translateY(-24px);transition:opacity 1.2s var(--ease),transform 1.4s var(--ease)}
+.loaded .toran{opacity:1;transform:none}
+.toran svg{width:100%;height:100%;overflow:visible}
+.toran .swag{transform-box:fill-box;transform-origin:50% 0;animation:sway 6s ease-in-out infinite}
+.toran .swag:nth-child(even){animation-delay:-3s}
+@keyframes sway{50%{transform:rotate(.6deg)}}
+.hero .wrap{position:relative;z-index:2}
+
+/* Headline word reveal */
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .w > *{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.loaded .hero h1 .w > *{transform:none}
+.hero h1.rv{opacity:1;transform:none}
+
+/* Builder */
+.builder{padding:clamp(90px,12vw,150px) 0;border-top:1px solid rgba(35,20,15,.12)}
+.bd-grid{display:grid;grid-template-columns:1fr .9fr;gap:clamp(40px,6vw,90px);align-items:start}
+.builder h2{font-size:clamp(42px,5vw,72px);margin:22px 0 22px}
+.bd-group{margin-top:34px}
+.bd-group > small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid rgba(35,20,15,.25);background:transparent;border-radius:var(--r);padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:background .25s,color .25s,border-color .25s}
+.chip::before{content:"+";font-weight:500;transition:transform .25s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip.on::before{content:"✓"}
+.range-row{display:flex;align-items:center;gap:20px}
+.range-row output{font:600 34px/1 var(--f-display);min-width:110px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:linear-gradient(var(--sindoor),var(--sindoor)) 0/var(--p,30%) 100% no-repeat,rgba(35,20,15,.18);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--paper);border:2px solid var(--sindoor);cursor:grab}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--paper);border:2px solid var(--sindoor);cursor:grab}
+.city-in{border:0;border-bottom:1px solid rgba(35,20,15,.3);background:none;padding:10px 0;font:600 22px var(--f-display);width:100%;max-width:340px;outline:none}
+.city-in:focus{border-color:var(--sindoor)}
+
+.invite{position:sticky;top:110px;background:#FBF7F0;padding:14px;border-radius:var(--r);box-shadow:0 40px 80px -40px rgba(35,20,15,.35)}
+.invite-in{border:1px solid var(--gold-line);outline:1px solid var(--gold-line);outline-offset:-7px;padding:44px 38px 34px;text-align:center;position:relative}
+.invite-orn{width:64px;margin:0 auto 14px;color:var(--marigold)}
+.invite small.k{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--sindoor);font-weight:700}
+.invite h3{font:italic 500 40px/1.05 var(--f-display);margin:10px 0 26px}
+.inv-rows{text-align:left;border-top:1px solid rgba(191,160,106,.5)}
+.inv-row{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid rgba(191,160,106,.5);font-size:14px}
+.inv-row > span:first-child{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;padding-top:3px}
+.inv-row b{font:600 19px/1.3 var(--f-display)}
+.inv-row b.empty{color:rgba(35,20,15,.35);font-style:italic;font-weight:500}
+.inv-row b .pop{display:inline-block;animation:pop .4s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.invite .btn{margin-top:28px;width:100%;justify-content:center}
+.inv-note{font-size:12px;color:var(--ink-soft);margin-top:12px}
+
+/* Moments — drag strip */
+.moments{padding:clamp(90px,12vw,150px) 0 clamp(70px,9vw,110px);overflow:hidden}
+.mo-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.moments h2{font-size:clamp(42px,5vw,72px);margin-top:22px}
+.mo-nav{display:flex;gap:10px}
+.mo-nav button{width:52px;height:52px;border-radius:50%;border:1px solid var(--ink);background:none;cursor:pointer;display:grid;place-items:center;transition:background .3s,color .3s}
+.mo-nav button:hover{background:var(--ink);color:var(--paper)}
+.mo-nav svg{width:16px;height:16px}
+.mo-track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:max(var(--gut),calc((100vw - var(--wrap))/2 + var(--gut)));padding:56px var(--gut) 10px max(var(--gut),calc((100vw - var(--wrap))/2 + var(--gut)));scrollbar-width:none;cursor:grab;align-items:flex-end}
+.mo-track::-webkit-scrollbar{display:none}
+.mo-track.drag{cursor:grabbing;scroll-snap-type:none}
+.mo-track figure{margin:0;flex:none;scroll-snap-align:start;width:clamp(240px,26vw,360px)}
+.mo-track figure:nth-child(3n+1){width:clamp(280px,34vw,480px)}
+.mo-track figure:nth-child(odd) img{aspect-ratio:4/5}
+.mo-track figure:nth-child(even) img{aspect-ratio:1}
+.mo-track img{width:100%;object-fit:cover;border-radius:var(--r);pointer-events:none;user-select:none}
+.mo-track figcaption{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;color:var(--ink-soft)}
+.mo-track figcaption b{font:italic 600 20px var(--f-display);color:var(--ink)}
+
+/* FAQ */
+.faq{padding:clamp(90px,12vw,150px) 0;background:var(--paper-2)}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,6vw,90px)}
+.faq h2{font-size:clamp(42px,5vw,72px);margin:22px 0 22px}
+.faq-side{position:sticky;top:120px;align-self:start}
+.faq details{border-bottom:1px solid rgba(35,20,15,.2)}
+.faq details:first-child{border-top:1px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:26px 0;font:600 clamp(22px,2vw,28px)/1.2 var(--f-display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:34px;height:34px;border:1px solid currentColor;border-radius:50%;position:relative;transition:transform .4s var(--ease),background .3s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s var(--ease)}
+.faq details[open] summary i{background:var(--ink);color:var(--paper)}
+.faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.faq details p{margin:0 0 28px;color:var(--ink-soft);max-width:60ch}
+.faq details[open] p{animation:fade .5s var(--ease)}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width:1080px){
+  .nav,.signin{display:none}
+  .hdr-cta{margin-left:auto}
+  .pl-feats{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .hdr-cta{display:none}
+  .burger{display:block}
+  .hero{padding-top:160px;min-height:auto}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-art{max-width:520px;width:100%;margin:10px auto 0}
+  .ch-grid,.pl-grid,.sv-head{grid-template-columns:1fr}
+  .ch-side{position:static}
+  .ch-list{display:none}
+  .ch-item:nth-child(even) figure,.ch-item:nth-child(odd) .ch-body{margin-left:0}
+  .steps{grid-template-columns:1fr 1fr;gap:50px 0}
+  .steps::before,.steps-fill{display:none}
+  .sv-body{grid-template-columns:1fr}
+  .sv-stage{display:none}
+  .sv-row{grid-template-columns:40px 1fr 40px}
+  .sv-row p{max-height:80px;opacity:1;margin-top:8px;color:var(--ink-soft)}
+  .sv-row.on p{color:rgba(246,239,228,.72)}
+  .duo-a,.duo-b{grid-column:1/-1}
+  .duo-a{margin-bottom:60px}
+  .qs{grid-template-columns:1fr 1fr}
+  .qs label{border-bottom:1px solid rgba(35,20,15,.12)}
+  .qs .btn{grid-column:1/-1;border-radius:0 0 var(--r) var(--r);padding:18px;justify-content:center}
+  .ftr-top{grid-template-columns:1fr 1fr}
+  .bd-grid,.faq-grid{grid-template-columns:1fr}
+  .invite,.faq-side{position:static}
+  .toran{top:62px;height:56px}
+}
+@media (max-width:560px){
+  .stub{grid-template-columns:auto 1fr 1fr}
+  .stub > div:nth-child(4){display:none}
+  .steps{grid-template-columns:1fr}
+  .duo-split{grid-template-columns:1fr}
+  .duo-split > div + div{padding-left:0;border-left:0;border-top:1px solid rgba(35,20,15,.18)}
+  .bud-row{grid-template-columns:90px 1fr 56px}
+  .invite{padding:10px}
+  .invite-in{padding:34px 20px 26px}
+  .inv-row{grid-template-columns:92px 1fr}
+  .invite h3{font-size:34px}
+  .seal{width:100px;height:100px}
+  .seal-core{left:calc(4% + 32px);top:calc(5% + 32px);width:36px;height:36px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .hero h1 .w > *,.toran{transform:none;opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="#" class="brand" aria-label="Wedflow home">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 3c4 5 9 7 9 14a9 9 0 0 1-18 0c0-7 5-9 9-14Z" stroke="#9B1B24" stroke-width="1.6"/>
+        <circle cx="16" cy="18" r="3.2" fill="#D99A1E"/>
+      </svg>
+      Wedflow
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#chapters">Ceremonies</a>
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#planner">Planner</a>
+      <a href="#vendors">For vendors</a>
+    </nav>
+    <div class="hdr-cta">
+      <a href="#" class="signin">Sign in</a>
+      <a href="../index.php" class="btn btn-primary">Plan my wedding</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" aria-hidden="true">
+  <button class="mnav-close" id="mclose">Close</button>
+  <a href="#chapters">Ceremonies</a>
+  <a href="#services">Services</a>
+  <a href="#how">How it works</a>
+  <a href="#planner">Planner</a>
+  <a href="#vendors">For vendors</a>
+  <a href="../index.php" class="btn btn-primary">Plan my wedding</a>
+</div>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="toran" id="toran" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv">Indian wedding planning</span>
+      <h1 class="display rv d1">
+        <span class="guj" lang="gu">શુભ લગ્ન</span>
+        <span class="w"><span>One</span></span> <span class="w"><span style="transition-delay:.08s">calm</span></span> <span class="w"><span style="transition-delay:.16s">plan</span></span> <span class="w"><span style="transition-delay:.24s">for</span></span> <span class="w"><em style="transition-delay:.32s">every</em></span> <span class="w"><span style="transition-delay:.4s">ritual.</span></span>
+      </h1>
+      <p class="lead rv d2">Tell us your date, city, guest count and budget. Pick the services you need — venue, décor, photography, catering, makeup, mehndi. We match each one to an approved vendor at a fixed price, and you get a single plan your whole family can see.</p>
+      <div class="hero-actions rv d3">
+        <a href="../index.php" class="btn btn-primary">Start your wedding plan
+          <svg viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <a href="../book.php" class="link-arrow">Book a single service →</a>
+      </div>
+
+      <!-- Shows what a submitted request looks like. Wire to real data in Laravel. -->
+      <div class="stub rv d3" aria-label="Example of a wedding plan summary">
+        <span class="stub-tag">Your plan</span>
+        <div><small>Date</small><b>Pick a muhurat</b></div>
+        <div><small>City</small><b>Anywhere</b></div>
+        <div><small>Services</small><b>Only what you need</b></div>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="arch-line" aria-hidden="true"></div>
+      <div class="arch"><img src="assets/img/hero-couple.jpg" alt="Bride and groom holding hands in a palace garden at golden hour" fetchpriority="high"></div>
+      <div class="inset rv d2"><img src="assets/img/haldi-ceremony.jpg" alt="Family applying haldi to the couple" loading="lazy"></div>
+      <svg class="seal" viewBox="0 0 140 140" aria-hidden="true">
+        <defs><path id="circ" d="M70,70 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs>
+        <circle cx="70" cy="70" r="69" fill="#F6EFE4" stroke="#BFA06A" stroke-width=".8"/>
+        <text><textPath href="#circ" textLength="348" lengthAdjust="spacing">Haldi · Mehndi · Sangeet · Pheras · Reception ·</textPath></text>
+      </svg>
+      <div class="seal-core" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M10 17s-7-4.4-7-9.2A3.8 3.8 0 0 1 10 5a3.8 3.8 0 0 1 7 2.8C17 12.6 10 17 10 17Z" fill="#F6EFE4"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Sagai</span><i>✦</i><span>Haldi</span><i>✦</i><span>Mehndi</span><i>✦</i><span>Sangeet</span><i>✦</i><span>Garba night</span><i>✦</i><span>Baraat</span><i>✦</i><span>Pheras</span><i>✦</i><span>Vidaai</span><i>✦</i><span>Reception</span><i>✦</i>
+    <span>Sagai</span><i>✦</i><span>Haldi</span><i>✦</i><span>Mehndi</span><i>✦</i><span>Sangeet</span><i>✦</i><span>Garba night</span><i>✦</i><span>Baraat</span><i>✦</i><span>Pheras</span><i>✦</i><span>Vidaai</span><i>✦</i><span>Reception</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ============ CHAPTERS ============ -->
+<section class="chapters" id="chapters">
+  <div class="wrap ch-grid">
+    <aside class="ch-side">
+      <span class="eyebrow rv">The wedding, in chapters</span>
+      <h2 class="display rv d1">Four days. Dozens of vendors. <em>One</em> plan.</h2>
+      <p class="lead rv d2">An Indian wedding is not one event. Each ceremony needs different people, food and décor. Plan them separately, track them together.</p>
+      <ol class="ch-list" id="chList">
+        <li class="on"><a href="#ch-1"><span class="n">01</span><span class="t">Haldi</span><span class="g" lang="gu">પીઠી</span></a></li>
+        <li><a href="#ch-2"><span class="n">02</span><span class="t">Sangeet</span><span class="g" lang="gu">સંગીત</span></a></li>
+        <li><a href="#ch-3"><span class="n">03</span><span class="t">Pheras</span><span class="g" lang="gu">ફેરા</span></a></li>
+        <li><a href="#ch-4"><span class="n">04</span><span class="t">Reception</span><span class="g" lang="gu">સ્વાગત</span></a></li>
+      </ol>
+    </aside>
+
+    <div class="ch-items">
+      <article class="ch-item" id="ch-1" data-i="0">
+        <figure class="rv"><img src="assets/img/haldi-ceremony.jpg" alt="Haldi ceremony with marigold décor and dhol" loading="lazy"></figure>
+        <div class="ch-body rv d1">
+          <span class="bign">i</span>
+          <div>
+            <h3>Haldi morning</h3>
+            <p>Marigold backdrops, a dhol player and a brunch for close family. Usually at home or a small lawn.</p>
+            <div class="ch-tags"><span>Décor</span><span>Music</span><span>Catering</span></div>
+          </div>
+        </div>
+      </article>
+      <article class="ch-item" id="ch-2" data-i="1">
+        <figure class="rv"><img src="assets/img/sangeet-night.jpg" alt="Guests dancing at a sangeet night under lanterns" loading="lazy"></figure>
+        <div class="ch-body rv d1">
+          <span class="bign">ii</span>
+          <div>
+            <h3>Sangeet night</h3>
+            <p>Stage, lights, sound and a choreographer for the family dances. The loudest night of the week.</p>
+            <div class="ch-tags"><span>Venue</span><span>DJ &amp; sound</span><span>Lighting</span></div>
+          </div>
+        </div>
+      </article>
+      <article class="ch-item" id="ch-3" data-i="2">
+        <figure class="rv"><img src="assets/img/wedding-ceremony.jpg" alt="Couple seated at the mandap during the pheras" loading="lazy"></figure>
+        <div class="ch-body rv d1">
+          <span class="bign">iii</span>
+          <div>
+            <h3>The pheras</h3>
+            <p>Mandap, flowers, pandit arrangements, bridal makeup and the photographer who can't miss a single round.</p>
+            <div class="ch-tags"><span>Mandap</span><span>Makeup</span><span>Photography</span></div>
+          </div>
+        </div>
+      </article>
+      <article class="ch-item" id="ch-4" data-i="3">
+        <figure class="rv"><img src="assets/img/reception-party.jpg" alt="Reception hall with chandeliers and floral tables" loading="lazy"></figure>
+        <div class="ch-body rv d1">
+          <span class="bign">iv</span>
+          <div>
+            <h3>Reception</h3>
+            <p>The biggest guest list and the biggest catering order. Venue, seating, stage and the dinner menu.</p>
+            <div class="ch-tags"><span>Banquet</span><span>Catering</span><span>Stage décor</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<!-- In Laravel: @foreach($categories as $i => $category) ... -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sv-head">
+      <div>
+        <span class="eyebrow rv">Services</span>
+        <h2 class="display rv d1">Everything the day needs, <em>booked</em> in one place.</h2>
+      </div>
+      <p class="lead rv d2">Choose only what you need. Every vendor is approved by our team before they can take your work.</p>
+    </div>
+
+    <div class="sv-body">
+      <div class="sv-list" id="svList">
+        <a href="../book.php" class="sv-row on" data-i="0">
+          <span class="n">01</span><div><h3>Venue</h3><p>Banquet halls, lawns, farmhouses and heritage properties.</p></div><span class="arr"><svg viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+        <a href="../book.php" class="sv-row" data-i="1">
+          <span class="n">02</span><div><h3>Décor &amp; mandap</h3><p>Flowers, mandap, stage, entry and lighting for each ceremony.</p></div><span class="arr"><svg viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+        <a href="../book.php" class="sv-row" data-i="2">
+          <span class="n">03</span><div><h3>Photography</h3><p>Candid, traditional and pre-wedding shoots, with films.</p></div><span class="arr"><svg viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+        <a href="../book.php" class="sv-row" data-i="3">
+          <span class="n">04</span><div><h3>Catering</h3><p>Gujarati thali, live counters and menus planned by guest count.</p></div><span class="arr"><svg viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+        <a href="../book.php" class="sv-row" data-i="4">
+          <span class="n">05</span><div><h3>Bridal makeup</h3><p>Makeup and hair for the bride and family, with trials.</p></div><span class="arr"><svg viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+        <a href="../book.php" class="sv-row" data-i="5">
+          <span class="n">06</span><div><h3>Mehndi</h3><p>Bridal mehndi artists and extra artists for guests.</p></div><span class="arr"><svg viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+        <a href="../book.php" class="sv-row" data-i="6">
+          <span class="n">07</span><div><h3>Music &amp; sangeet</h3><p>DJ, dhol, live band and choreography for family dances.</p></div><span class="arr"><svg viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+      </div>
+      <div class="sv-stage rv d2" aria-hidden="true">
+        <div class="sv-frame" id="svFrame">
+          <img class="sv-img on" src="assets/img/reception-party.jpg" alt="" style="object-position:50% 40%" loading="lazy">
+          <img class="sv-img" src="assets/img/wedding-ceremony.jpg" alt="" style="object-position:50% 30%" loading="lazy">
+          <img class="sv-img" src="assets/img/hero-couple.jpg" alt="" style="object-position:55% 40%" loading="lazy">
+          <img class="sv-img" src="assets/img/reception-party.jpg" alt="" style="object-position:50% 90%" loading="lazy">
+          <img class="sv-img" src="assets/img/bride-portrait.jpg" alt="" style="object-position:40% 20%" loading="lazy">
+          <img class="sv-img" src="assets/img/bride-portrait.jpg" alt="" style="object-position:40% 80%;transform-origin:42% 78%;--z:1.7" loading="lazy">
+          <img class="sv-img" src="assets/img/sangeet-night.jpg" alt="" style="object-position:50% 40%" loading="lazy">
+        </div>
+        <div class="sv-cap"><span id="svNum">01</span><span class="sv-bar"><i id="svBar"></i></span><span>07</span></div>
+        <p class="sv-name" id="svName"><span>Venue</span></p>
+      </div>
+    </div>
+
+    <div class="sv-foot">
+      <span>More categories are available inside the planner.</span>
+      <a href="../index.php" class="link-arrow">See all services →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUILD YOUR PLAN (interactive) ============ -->
+<section class="builder" id="builder">
+  <div class="wrap bd-grid">
+    <div>
+      <span class="eyebrow rv">Try it</span>
+      <h2 class="display rv d1">Sketch your plan in <em>thirty</em> seconds.</h2>
+      <p class="lead rv d2">Tap what you need. The plan card fills in as you go — the same details you'll send us on the next step.</p>
+
+      <div class="bd-group rv">
+        <small>Ceremonies</small>
+        <div class="chips" data-group="ceremonies">
+          <button class="chip" type="button">Sagai</button>
+          <button class="chip on" type="button">Haldi</button>
+          <button class="chip" type="button">Mehndi</button>
+          <button class="chip on" type="button">Sangeet</button>
+          <button class="chip on" type="button">Pheras</button>
+          <button class="chip" type="button">Reception</button>
+        </div>
+      </div>
+
+      <div class="bd-group rv">
+        <small>Services</small>
+        <div class="chips" data-group="services">
+          <button class="chip on" type="button">Venue</button>
+          <button class="chip on" type="button">Décor</button>
+          <button class="chip" type="button">Photography</button>
+          <button class="chip" type="button">Catering</button>
+          <button class="chip" type="button">Bridal makeup</button>
+          <button class="chip" type="button">Mehndi artist</button>
+          <button class="chip" type="button">Music &amp; DJ</button>
+        </div>
+      </div>
+
+      <div class="bd-group rv">
+        <small>Guests</small>
+        <div class="range-row">
+          <output id="gOut">300</output>
+          <input type="range" id="gIn" min="50" max="1500" step="50" value="300" aria-label="Number of guests">
+        </div>
+      </div>
+
+      <div class="bd-group rv">
+        <small>City</small>
+        <input class="city-in" id="cIn" type="text" placeholder="Rajkot, Gondal, Ahmedabad…" aria-label="City">
+      </div>
+    </div>
+
+    <aside class="invite rv d2" aria-live="polite">
+      <div class="invite-in">
+        <svg class="invite-orn" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+          <path d="M2 12h20M42 12h20" stroke="currentColor"/>
+          <path d="M32 3c3 4 7 5 7 9a7 7 0 0 1-14 0c0-4 4-5 7-9Z" stroke="currentColor"/>
+          <circle cx="32" cy="13" r="2.2" fill="currentColor"/>
+        </svg>
+        <small class="k">Wedding plan · draft</small>
+        <h3>Your celebration</h3>
+        <div class="inv-rows">
+          <div class="inv-row"><span>Ceremonies</span><b id="vCer"></b></div>
+          <div class="inv-row"><span>Services</span><b id="vSer"></b></div>
+          <div class="inv-row"><span>Guests</span><b id="vG">300</b></div>
+          <div class="inv-row"><span>City</span><b id="vC" class="empty">Not set yet</b></div>
+        </div>
+        <a href="../index.php" class="btn btn-primary" id="sendPlan">Send this request
+          <svg viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <p class="inv-note">You get a request code once it's sent.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="how-top">
+      <div>
+        <span class="eyebrow rv">How it works</span>
+        <h2 class="display rv d1">From first call to <em>final</em> invoice.</h2>
+      </div>
+      <a href="../index.php" class="btn btn-ghost rv d2">Start now
+        <svg viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    </div>
+    <div class="steps" id="steps">
+      <span class="steps-fill" aria-hidden="true"></span>
+      <div class="step"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/></svg></div><small>Step 01</small><h3>Share the basics</h3><p>Your wedding date, city, number of guests and budget range.</p></div>
+      <div class="step"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.3 1.3L7 5M3.5 12l1.3 1.3L7 11"/><circle cx="5" cy="18" r="1.3"/></svg></div><small>Step 02</small><h3>Pick your services</h3><p>Select only what you need — from venue to mehndi.</p></div>
+      <div class="step"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5M14 14.3c.9-.4 1.9-.6 3-.6 2.3 0 4 1.4 4.5 4.3"/></svg></div><small>Step 03</small><h3>We assign vendors</h3><p>Our team matches each item to an approved vendor and confirms the price.</p></div>
+      <div class="step"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z"/></svg></div><small>Step 04</small><h3>Share your plan</h3><p>Get a request code and an invoice you can print or send on WhatsApp.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANNER ============ -->
+<section class="planner" id="planner">
+  <div class="wrap pl-grid">
+    <div>
+      <span class="eyebrow rv">Couple dashboard</span>
+      <h2 class="display rv d1">Your wedding, on <em>one</em> screen.</h2>
+      <p class="lead rv d2">No more spreadsheets passed between cousins. Budget, guests, tasks and bookings live in one place, and update as vendors confirm.</p>
+      <ul class="pl-feats rv d3">
+        <li>Budget tracker</li><li>Guest list &amp; RSVPs</li>
+        <li>Wedding checklist</li><li>Bookings</li>
+        <li>Vendor wishlist</li><li>Shareable invoice</li>
+      </ul>
+    </div>
+
+    <div class="dash rv d2" id="dash">
+      <div class="dash-bar"><b>Your wedding plan</b><span class="pill">Preview</span></div>
+      <div class="dash-tabs" role="tablist">
+        <button class="on" data-tab="budget" role="tab">Budget</button>
+        <button data-tab="guests" role="tab">Guests</button>
+        <button data-tab="tasks" role="tab">Checklist</button>
+      </div>
+
+      <div class="dash-panel on" data-panel="budget">
+        <div class="bud-total"><div><span>Planned budget</span><br><b>Set your range</b></div><span>Example split</span></div>
+        <div class="bud-row"><span>Venue</span><div class="bud-track"><div class="bud-fill" data-w="82"></div></div><em>Booked</em></div>
+        <div class="bud-row"><span>Catering</span><div class="bud-track"><div class="bud-fill" data-w="64"></div></div><em>Quoted</em></div>
+        <div class="bud-row"><span>Décor</span><div class="bud-track"><div class="bud-fill" data-w="48"></div></div><em>Quoted</em></div>
+        <div class="bud-row"><span>Photography</span><div class="bud-track"><div class="bud-fill" data-w="35"></div></div><em>Pending</em></div>
+        <div class="bud-row"><span>Makeup</span><div class="bud-track"><div class="bud-fill" data-w="20"></div></div><em>Pending</em></div>
+      </div>
+
+      <div class="dash-panel" data-panel="guests">
+        <div class="guest"><div>Bride's family<br><small>Haldi, Pheras, Reception</small></div><span class="rsvp y">Confirmed</span></div>
+        <div class="guest"><div>Groom's family<br><small>All events</small></div><span class="rsvp y">Confirmed</span></div>
+        <div class="guest"><div>College friends<br><small>Sangeet, Reception</small></div><span class="rsvp p">Awaiting</span></div>
+        <div class="guest"><div>Office colleagues<br><small>Reception</small></div><span class="rsvp p">Awaiting</span></div>
+      </div>
+
+      <div class="dash-panel" data-panel="tasks">
+        <div class="chk done"><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 5 9l5-6" stroke="#fff" stroke-width="1.8"/></svg></span><span>Fix the muhurat with the family pandit</span><small>Done</small></div>
+        <div class="chk done"><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 5 9l5-6" stroke="#fff" stroke-width="1.8"/></svg></span><span>Shortlist venues in your city</span><small>Done</small></div>
+        <div class="chk"><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 5 9l5-6" stroke="#fff" stroke-width="1.8"/></svg></span><span>Book bridal makeup trial</span><small>Next</small></div>
+        <div class="chk"><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 5 9l5-6" stroke="#fff" stroke-width="1.8"/></svg></span><span>Send invitations</span><small>Later</small></div>
+        <div class="chk"><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 5 9l5-6" stroke="#fff" stroke-width="1.8"/></svg></span><span>Confirm final catering count</span><small>Later</small></div>
+      </div>
+      <p class="dash-note">Preview of the couple dashboard. Tap a task to tick it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MOMENTS — drag strip ============ -->
+<!-- Replace with photos from your own events when you have them -->
+<section class="moments" id="moments">
+  <div class="wrap mo-head">
+    <div>
+      <span class="eyebrow rv">Moments</span>
+      <h2 class="display rv d1">Every ritual has its <em>own</em> mood.</h2>
+    </div>
+    <div class="mo-nav rv d2">
+      <button type="button" id="moPrev" aria-label="Previous photos"><svg viewBox="0 0 16 16" fill="none"><path d="M15 8H2M7 3 2 8l5 5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <button type="button" id="moNext" aria-label="Next photos"><svg viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+  </div>
+  <div class="mo-track" id="moTrack">
+    <figure><img src="assets/img/haldi-ceremony.jpg" alt="Haldi with marigold décor" loading="lazy"><figcaption><b>Haldi</b><span>01</span></figcaption></figure>
+    <figure><img src="assets/img/bride-portrait.jpg" alt="Bride showing her mehndi" loading="lazy"><figcaption><b>Mehndi</b><span>02</span></figcaption></figure>
+    <figure><img src="assets/img/sangeet-night.jpg" alt="Sangeet dance floor" loading="lazy"><figcaption><b>Sangeet</b><span>03</span></figcaption></figure>
+    <figure><img src="assets/img/groom-portrait.jpg" alt="Groom in safa before the baraat" loading="lazy"><figcaption><b>Baraat</b><span>04</span></figcaption></figure>
+    <figure><img src="assets/img/wedding-ceremony.jpg" alt="Pheras at the mandap" loading="lazy"><figcaption><b>Pheras</b><span>05</span></figcaption></figure>
+    <figure><img src="assets/img/hero-couple.jpg" alt="Couple portrait in the garden" loading="lazy"><figcaption><b>Portraits</b><span>06</span></figcaption></figure>
+    <figure><img src="assets/img/reception-party.jpg" alt="Reception hall" loading="lazy"><figcaption><b>Reception</b><span>07</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ COUPLES + VENDORS ============ -->
+<section class="duo" id="vendors">
+  <div class="wrap duo-grid">
+    <div class="duo-a">
+      <div class="p1 rv"><img src="assets/img/bride-portrait.jpg" alt="Bride in red lehenga showing her mehndi" loading="lazy"></div>
+      <div class="p2 rv d2"><img src="assets/img/groom-portrait.jpg" alt="Groom in sherwani and safa" loading="lazy"></div>
+    </div>
+    <div class="duo-b">
+      <span class="eyebrow rv">Built for both sides</span>
+      <h2 class="display rv d1">Couples plan. Vendors <em>deliver</em>. We keep both in sync.</h2>
+      <p class="lead rv d2">Every booking has one owner, one price and one status. Nobody has to chase a WhatsApp thread to find out what was agreed.</p>
+      <div class="duo-split rv d3">
+        <div>
+          <h3>For couples</h3>
+          <p>Send one request, get every service handled and tracked in your dashboard.</p>
+          <a href="../index.php" class="link-arrow">Plan my wedding →</a>
+        </div>
+        <div>
+          <h3>For vendors</h3>
+          <p>Get approved, receive assigned work, and accept or decline it from your own panel.</p>
+          <a href="../vendor/login.php" class="link-arrow">Vendor login →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <span class="eyebrow rv">Questions</span>
+      <h2 class="display rv d1">Before you <em>start</em>.</h2>
+      <p class="lead rv d2">Have a question that isn't here? Ask us through the contact page.</p>
+    </div>
+    <div class="rv d1">
+      <details open>
+        <summary>Do I have to book every service through you?<i></i></summary>
+        <p>No. Pick only the services you need. If your family already has a caterer or a pandit, leave those out.</p>
+      </details>
+      <details>
+        <summary>Can I book just one vendor?<i></i></summary>
+        <p>Yes. Use "Book a single service" to book one vendor — for example only a photographer or a mehndi artist — without making a full plan.</p>
+      </details>
+      <details>
+        <summary>How are vendors chosen?<i></i></summary>
+        <p>Vendors are approved by our team before they can take work. For each service in your request, we assign one approved vendor and set the price.</p>
+      </details>
+      <details>
+        <summary>Can my family see the plan?<i></i></summary>
+        <p>Yes. Every request gets a code and an invoice page that you can print or send on WhatsApp.</p>
+      </details>
+      <details>
+        <summary>I'm a vendor. How do I join?<i></i></summary>
+        <p>Contact us to get listed. Once approved, you log in to your vendor panel to see the work assigned to you and accept or decline it.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="cta">
+  <div class="cta-bg"><img src="assets/img/wedding-ceremony.jpg" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <span class="eyebrow rv">Start in under two minutes</span>
+    <h2 class="display rv d1">Tell us the date. We'll handle the <em>rest</em>.</h2>
+    <!-- Laravel: action="{{ route('plan.create') }}" and prefill the full form -->
+    <form class="qs rv d2" action="../index.php" method="get">
+      <label><small>Wedding date</small><input type="date" name="wedding_date"></label>
+      <label><small>City</small><input type="text" name="city" placeholder="Rajkot"></label>
+      <label><small>Guests</small><input type="number" name="guest_count" min="1" placeholder="300"></label>
+      <label><small>Budget</small>
+        <select name="budget">
+          <option value="">Choose range</option>
+          <option>Under ₹5 lakh</option>
+          <option>₹5 – 15 lakh</option>
+          <option>₹15 – 40 lakh</option>
+          <option>₹40 lakh +</option>
+        </select>
+      </label>
+      <button class="btn btn-primary" type="submit">Continue
+        <svg viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </form>
+    <p class="cta-note rv d3">You will pick the exact services on the next step.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<!-- In Laravel: pull phone / email / address / socials from the settings table -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <div>
+        <a href="#" class="brand">Wedflow</a>
+        <p style="max-width:32ch;margin-top:16px">Indian wedding planning with approved vendors, fixed prices and one shared plan.</p>
+      </div>
+      <div>
+        <h4>Plan</h4>
+        <ul><li><a href="../index.php">Start a wedding plan</a></li><li><a href="../book.php">Book a service</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li></ul>
+      </div>
+      <div>
+        <h4>Vendors</h4>
+        <ul><li><a href="../vendor/login.php">Vendor login</a></li><li><a href="#vendors">Join as a vendor</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li>Phone from settings</li><li>Email from settings</li><li>Address from settings</li></ul>
+      </div>
+    </div>
+    <div class="ftr-word" aria-hidden="true">Wedflow</div>
+    <div class="ftr-bot"><span>© <span id="yr"></span> Wedflow. All rights reserved.</span><span>Privacy · Terms</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.addEventListener('load', () => document.body.classList.add('loaded'));
+  $('#yr').textContent = new Date().getFullYear();
+
+  /* Header state */
+  const hdr = $('#hdr');
+  const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 30);
+  onScroll(); addEventListener('scroll', onScroll, { passive: true });
+
+  /* Mobile menu */
+  const mnav = $('#mnav'), burger = $('#burger');
+  const setMenu = open => {
+    mnav.classList.toggle('open', open);
+    mnav.setAttribute('aria-hidden', !open);
+    burger.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  burger.onclick = () => setMenu(true);
+  $('#mclose').onclick = () => setMenu(false);
+  $$('#mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  /* Reveal on scroll */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+  $$('.rv').forEach(el => io.observe(el));
+
+  /* Chapters: highlight the one in view */
+  const lis = $$('#chList li');
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) lis.forEach((li, i) => li.classList.toggle('on', i == e.target.dataset.i));
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  $$('.ch-item').forEach(el => cio.observe(el));
+
+  /* Services: sticky photo stage with wipe transition + auto-play */
+  const rows = $$('.sv-row'), sImgs = $$('.sv-img');
+  let sCur = 0, sTimer, sHover = false;
+  const showSv = i => {
+    if (i === sCur) return;
+    rows.forEach((r, k) => r.classList.toggle('on', k === i));
+    sImgs.forEach(im => im.classList.remove('prev'));
+    sImgs[sCur].classList.replace('on', 'prev');
+    void sImgs[i].offsetWidth;
+    sImgs[i].classList.add('on');
+    $('#svNum').textContent = String(i + 1).padStart(2, '0');
+    $('#svBar').style.width = ((i + 1) / rows.length * 100) + '%';
+    $('#svName').innerHTML = `<span>${$('h3', rows[i]).innerHTML}</span>`;
+    sCur = i;
+  };
+  rows.forEach((r, i) => {
+    r.addEventListener('mouseenter', () => { sHover = true; showSv(i); });
+    r.addEventListener('focus', () => showSv(i));
+  });
+  $('#svList').addEventListener('mouseleave', () => sHover = false);
+  if (!reduce) new IntersectionObserver(es => es.forEach(e => {
+    clearInterval(sTimer);
+    if (e.isIntersecting) sTimer = setInterval(() => { if (!sHover) showSv((sCur + 1) % rows.length); }, 3200);
+  }), { threshold: .3 }).observe($('#svList'));
+
+  /* How it works: draw line, then cycle the active step */
+  const stepsEl = $('#steps'), stepEls = $$('.step', stepsEl);
+  let hCur = 0, hTimer, hHover = false;
+  const setStep = i => { hCur = i; stepEls.forEach((s, k) => s.classList.toggle('cur', k === i)); };
+  stepEls.forEach((s, i) => {
+    s.addEventListener('mouseenter', () => { hHover = true; setStep(i); });
+    s.addEventListener('mouseleave', () => hHover = false);
+  });
+  new IntersectionObserver((es, o) => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    stepsEl.classList.add('in'); o.disconnect();
+    setTimeout(() => {
+      stepsEl.classList.add('cycling'); setStep(0);
+      if (!reduce) hTimer = setInterval(() => { if (!hHover) setStep((hCur + 1) % stepEls.length); }, 2400);
+    }, reduce ? 0 : 2500);
+  }), { threshold: .35 }).observe(stepsEl);
+
+  /* Dashboard tabs */
+  const fillBars = () => $$('.bud-fill').forEach(b => b.style.width = b.dataset.w + '%');
+  $$('.dash-tabs button').forEach(b => b.onclick = () => {
+    $$('.dash-tabs button').forEach(x => x.classList.toggle('on', x === b));
+    $$('.dash-panel').forEach(p => p.classList.toggle('on', p.dataset.panel === b.dataset.tab));
+    if (b.dataset.tab === 'budget') { $$('.bud-fill').forEach(f => f.style.width = 0); requestAnimationFrame(() => setTimeout(fillBars, 30)); }
+  });
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { fillBars(); o.disconnect(); } }), { threshold: .4 }).observe($('#dash'));
+
+  /* Checklist toggle */
+  $$('.chk').forEach(c => c.onclick = () => {
+    c.classList.toggle('done');
+    $('small', c).textContent = c.classList.contains('done') ? 'Done' : 'To do';
+  });
+
+
+  /* Toran — marigold garland, redrawn to fit the screen width */
+  const toran = $('#toran');
+  const drawToran = () => {
+    const W = toran.clientWidth, H = toran.clientHeight;
+    const swags = W < 700 ? 4 : 7, sw = W / swags, sag = H * .55, top = 4;
+    const r = W < 700 ? 4.6 : 6.5, gap = r * 2.35;
+    const cols = ['#E39B17', '#D8661C', '#EDB431'];
+    let out = `<svg viewBox="0 0 ${W} ${H}"><line x1="0" y1="${top}" x2="${W}" y2="${top}" stroke="#BFA06A"/>`;
+    for (let i = 0; i < swags; i++) {
+      const x0 = i * sw, x1 = x0 + sw, cx = x0 + sw / 2, cy = top + sag * 2;
+      const n = Math.floor(sw / gap);
+      out += `<g class="swag"><path d="M${x0} ${top}Q${cx} ${cy} ${x1} ${top}" stroke="#A8460F" stroke-width=".8" fill="none"/>`;
+      for (let k = 1; k < n; k++) {
+        const t = k / n, u = 1 - t;
+        const x = u * u * x0 + 2 * u * t * cx + t * t * x1;
+        const y = u * u * top + 2 * u * t * cy + t * t * top;
+        out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${cols[k % 3]}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * .38).toFixed(1)}" fill="#A8460F" opacity=".55"/>`;
+      }
+      out += `</g>`;
+      // hanging mango leaves at each join
+      if (i > 0) {
+        const ly = top + sag * 1.05, s = r / 6.5;
+        out += `<line x1="${x0}" y1="${top}" x2="${x0}" y2="${ly}" stroke="#A8460F" stroke-width=".8"/>` +
+          [-28, 0, 28].map(a => `<path transform="translate(${x0} ${ly}) rotate(${a}) scale(${s})" d="M0 0C6 8 6 20 0 28C-6 20-6 8 0 0Z" fill="#4E6B35"/>`).join('') +
+          `<circle cx="${x0}" cy="${ly}" r="${r * .8}" fill="#D8661C"/>`;
+      }
+    }
+    toran.innerHTML = out + '</svg>';
+  };
+  drawToran();
+  let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(drawToran, 150); });
+
+  /* Scroll progress + gentle parallax on hero photos */
+  const bar = $('#progress'), archImg = $('.arch img'), inset = $('.inset');
+  let ticking = false;
+  const onFrame = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    if (!reduce && scrollY < innerHeight * 1.2) {
+      archImg.style.translate = `0 ${scrollY * .08}px`;
+      inset.style.translate = `0 ${scrollY * -.06}px`;
+    }
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onFrame); } }, { passive: true });
+  onFrame();
+
+  /* Build your plan */
+  const gIn = $('#gIn'), cIn = $('#cIn');
+  const setVal = (el, text, empty) => {
+    el.classList.toggle('empty', !!empty);
+    el.innerHTML = `<span class="pop">${text}</span>`;
+  };
+  const picked = g => $$(`[data-group="${g}"] .chip.on`).map(c => c.textContent.trim());
+  const updatePlan = () => {
+    const cer = picked('ceremonies'), ser = picked('services');
+    setVal($('#vCer'), cer.length ? cer.join(' · ') : 'Pick at least one', !cer.length);
+    setVal($('#vSer'), ser.length ? `${ser.length} — ${ser.join(', ')}` : 'Pick at least one', !ser.length);
+    setVal($('#vG'), Number(gIn.value).toLocaleString('en-IN'));
+    const city = cIn.value.trim().replace(/[<>&"]/g, '');
+    setVal($('#vC'), city || 'Not set yet', !city);
+    $('#gOut').textContent = Number(gIn.value).toLocaleString('en-IN');
+    gIn.style.setProperty('--p', ((gIn.value - gIn.min) / (gIn.max - gIn.min)) * 100 + '%');
+    const q = new URLSearchParams({ guest_count: gIn.value });
+    if (city) q.set('city', city);
+    $('#sendPlan').href = '../index.php?' + q;
+  };
+  $$('.chip').forEach(c => c.addEventListener('click', () => { c.classList.toggle('on'); updatePlan(); }));
+  gIn.addEventListener('input', updatePlan);
+  cIn.addEventListener('input', updatePlan);
+  updatePlan();
+
+  /* Moments — buttons + drag to scroll */
+  const track = $('#moTrack');
+  const step = () => ($('figure', track).offsetWidth + 22) * (innerWidth < 700 ? 1 : 2);
+  $('#moNext').onclick = () => track.scrollBy({ left: step(), behavior: 'smooth' });
+  $('#moPrev').onclick = () => track.scrollBy({ left: -step(), behavior: 'smooth' });
+  let down = false, sx = 0, sl = 0;
+  track.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') return;
+    down = true; sx = e.clientX; sl = track.scrollLeft; track.classList.add('drag');
+  });
+  addEventListener('pointermove', e => { if (down) track.scrollLeft = sl - (e.clientX - sx); });
+  addEventListener('pointerup', () => { down = false; track.classList.remove('drag'); });
+})();
+</script>
+</body>
+</html>
