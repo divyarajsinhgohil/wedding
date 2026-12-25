@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan your wedding | Wedflow</title>
+<meta name="description" content="Choose an Indian wedding, an international wedding or both, pick your services and see a starting total.">
+<meta name="theme-color" content="#a80f1f">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/noto-serif-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/dorang.css">
+</head>
+<body class="planpage" data-share="50">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/img/logo.webp" width="398" height="360" alt="Wedflow home"></a>
+  <button class="top__menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="top__nav" id="nav" aria-label="Main"><a href="indian.html">Indian weddings</a><a href="international.html">International weddings</a><a href="index.html#both">Both</a><a href="index.html#services">Services</a></nav>
+  <a class="btn top__go" href="plan.html">Plan your wedding</a>
+  <i class="thread" aria-hidden="true"></i>
+</header>
+<main id="main">
+
+<form class="plan" id="plan" action="../index.php" method="post" data-type="">
+  <aside class="card" aria-label="Your plan">
+    <div class="card__in">
+      <h2 data-title>Your wedding</h2>
+      <p data-when>Date and city to come</p>
+      <ul data-list></ul>
+      <p class="card__n" data-none>Nothing chosen yet.</p>
+      <p class="card__s"><span>Starting total</span><strong data-total>₹0</strong></p>
+    </div>
+  </aside>
+  <div class="plan__f">
+    <h1>Tell us about the day</h1>
+    <fieldset class="kind"><legend>Which wedding is it?</legend>
+      <div class="kind__row">
+        <label class="k k--r"><input type="radio" name="kind" value="indian" required><span>Indian</span></label>
+        <label class="k k--b"><input type="radio" name="kind" value="both"><span><i>Bo</i><i>th</i></span></label>
+        <label class="k k--w"><input type="radio" name="kind" value="international"><span>International</span></label>
+      </div>
+      <div class="styles" data-for="indian" hidden><p id="st-i">Which tradition?</p><div role="group" aria-labelledby="st-i"><label class="chip"><input type="radio" name="style_indian" value="gujarati" data-name="Gujarati" data-services="1,2,3,4,5,6,8,10"><span>Gujarati</span></label><label class="chip"><input type="radio" name="style_indian" value="punjabi" data-name="Punjabi and Sikh" data-services="2,3,4,5,6,8,11"><span>Punjabi and Sikh</span></label><label class="chip"><input type="radio" name="style_indian" value="marathi" data-name="Marathi" data-services="1,2,3,4,5,7,10"><span>Marathi</span></label><label class="chip"><input type="radio" name="style_indian" value="bengali" data-name="Bengali" data-services="1,2,3,4,5,10"><span>Bengali</span></label><label class="chip"><input type="radio" name="style_indian" value="tamil-telugu" data-name="Tamil and Telugu" data-services="1,2,3,4,5,7,10"><span>Tamil and Telugu</span></label><label class="chip"><input type="radio" name="style_indian" value="kerala" data-name="Kerala" data-services="1,2,3,4,5,10"><span>Kerala</span></label><label class="chip"><input type="radio" name="style_indian" value="rajasthani" data-name="Rajasthani" data-services="1,2,3,4,7,8,9,11"><span>Rajasthani</span></label><label class="chip"><input type="radio" name="style_indian" value="nikah" data-name="Nikah" data-services="1,2,3,4,5,6,9,10"><span>Nikah</span></label></div></div>
+      <div class="styles" data-for="international" hidden><p id="st-w">Which setting?</p><div role="group" aria-labelledby="st-w"><label class="chip"><input type="radio" name="style_international" value="church" data-name="Church" data-services="2,3,4,5,9,10,11,12"><span>Church</span></label><label class="chip"><input type="radio" name="style_international" value="garden" data-name="Garden" data-services="1,2,3,4,8,10,12"><span>Garden</span></label><label class="chip"><input type="radio" name="style_international" value="beach" data-name="Beach" data-services="1,2,3,4,8,10,11"><span>Beach</span></label><label class="chip"><input type="radio" name="style_international" value="city" data-name="City" data-services="3,4,5,9,10,11,12"><span>City</span></label><label class="chip"><input type="radio" name="style_international" value="marquee" data-name="Marquee" data-services="1,2,3,4,8,10,12"><span>Marquee</span></label><label class="chip"><input type="radio" name="style_international" value="two" data-name="Just the two of you" data-services="3,5,10,11,12"><span>Just the two of you</span></label></div></div>
+    </fieldset>
+    <fieldset class="needs"><legend>What do you need?</legend>
+      <p class="needs__h" data-hint>Choose as many as you like. Pick a tradition or a setting above and we will tick the usual ones for you.</p>
+      <div class="needs__l"><label class="pick"><input type="checkbox" name="features[]" value="1" data-price="150000" data-name="Venue"><span class="pick__b"></span><span class="pick__t"><b>Venue</b><small>Banquet hall and lawn, with bridal suite and parking</small></span><em>₹1,50,000</em></label><label class="pick"><input type="checkbox" name="features[]" value="2" data-price="65000" data-name="Mandap, arch and stage"><span class="pick__b"></span><span class="pick__t"><b>Mandap, arch and stage</b><small>Fresh flowers, drapes and lighting</small></span><em>₹65,000</em></label><label class="pick"><input type="checkbox" name="features[]" value="3" data-price="55000" data-name="Photos and film"><span class="pick__b"></span><span class="pick__t"><b>Photos and film</b><small>Candid photos, 4K film, drone and a printed album</small></span><em>₹55,000</em></label><label class="pick"><input type="checkbox" name="features[]" value="4" data-price="120000" data-name="Catering"><span class="pick__b"></span><span class="pick__t"><b>Catering</b><small>35 or more dishes, with live counters</small></span><em>₹1,20,000</em></label><label class="pick"><input type="checkbox" name="features[]" value="5" data-price="25000" data-name="Bridal makeup"><span class="pick__b"></span><span class="pick__t"><b>Bridal makeup</b><small>Airbrush makeup, a trial, hair and draping</small></span><em>₹25,000</em></label><label class="pick"><input type="checkbox" name="features[]" value="6" data-price="15000" data-name="Mehndi artists"><span class="pick__b"></span><span class="pick__t"><b>Mehndi artists</b><small>For the bride and for your guests</small></span><em>₹15,000</em></label><label class="pick"><input type="checkbox" name="features[]" value="7" data-price="85000" data-name="Lehenga and sherwani"><span class="pick__b"></span><span class="pick__t"><b>Lehenga and sherwani</b><small>Fitted outfits, with jewellery on rent</small></span><em>₹85,000</em></label><label class="pick"><input type="checkbox" name="features[]" value="8" data-price="35000" data-name="DJ, sound and dhol"><span class="pick__b"></span><span class="pick__t"><b>DJ, sound and dhol</b><small>DJ, lights and live Punjabi dhol</small></span><em>₹35,000</em></label><label class="pick"><input type="checkbox" name="features[]" value="9" data-price="18000" data-name="Invitations"><span class="pick__b"></span><span class="pick__t"><b>Invitations</b><small>200 printed cards and a WhatsApp invite</small></span><em>₹18,000</em></label><label class="pick"><input type="checkbox" name="features[]" value="10" data-price="22000" data-name="Garlands and bouquets"><span class="pick__b"></span><span class="pick__t"><b>Garlands and bouquets</b><small>Varmalas, bouquets and car flowers</small></span><em>₹22,000</em></label><label class="pick"><input type="checkbox" name="features[]" value="11" data-price="28000" data-name="Cars and shuttle"><span class="pick__b"></span><span class="pick__t"><b>Cars and shuttle</b><small>A decorated wedding car and guest transport</small></span><em>₹28,000</em></label><label class="pick"><input type="checkbox" name="features[]" value="12" data-price="16000" data-name="Wedding cake"><span class="pick__b"></span><span class="pick__t"><b>Wedding cake</b><small>Three tiers, custom design, with cupcakes</small></span><em>₹16,000</em></label></div>
+    </fieldset>
+    <fieldset class="who"><legend>When, where and who?</legend>
+      <p class="f f--w"><label for="name">Names of the couple</label><input id="name" name="name" required maxlength="100" autocomplete="name" placeholder="Priya and Daniel"></p>
+      <p class="f"><label for="phone">Phone or WhatsApp</label><input id="phone" name="phone" type="tel" required maxlength="20" autocomplete="tel" pattern="[0-9 +\(\)\-]{8,20}" title="Use 8 to 20 digits, for example +91 98765 43210"></p>
+      <p class="f"><label for="email">Email</label><input id="email" name="email" type="email" required maxlength="120" autocomplete="email"></p>
+      <p class="f"><label for="date">Wedding date</label><input id="date" name="wedding_date" type="date" required></p>
+      <p class="f"><label for="city">City</label><input id="city" name="city" required maxlength="100" autocomplete="address-level2" placeholder="Udaipur"></p>
+      <p class="f"><label for="guests">Guests</label><input id="guests" name="guest_count" type="number" required min="10" max="20000" value="200" inputmode="numeric"></p>
+      <p class="f"><label for="budget">Total budget</label><select id="budget"><option value="0,0">Not decided yet</option><option value="0,500000">Up to ₹5 lakh</option><option value="500000,1000000">₹5 to 10 lakh</option><option value="1000000,2500000">₹10 to 25 lakh</option><option value="2500000,5000000">₹25 to 50 lakh</option><option value="5000000,10000000">₹50 lakh to 1 crore</option></select><input type="hidden" name="min_budget" value="0"><input type="hidden" name="max_budget" value="0"></p>
+      <p class="f f--w"><label for="notes">Anything we should know <small>(optional)</small></label><textarea id="notes" name="notes_text" rows="3" maxlength="900" placeholder="Two families, three languages and one grandmother who needs a ramp"></textarea><input type="hidden" name="notes" value=""></p>
+    </fieldset>
+    <p class="err" id="err" role="alert" hidden></p>
+    <p class="plan__sum"><span data-count>No services yet</span>, starting at <strong data-total>₹0</strong></p>
+    <button class="btn btn--big" type="submit">Send my plan</button>
+    <p class="sr" role="status" id="say"></p>
+  </div>
+</form>
+</main>
+<footer class="foot" data-share="50">
+  <div class="foot__red">
+    <h2>Rather talk it through?</h2>
+    <p class="foot__call"><a href="tel:+917940001200">+91 79 4000 1200</a><a href="mailto:hello@wedease.in">hello@wedease.in</a></p>
+    <address>4th Floor, Shivalik Plaza, Ambawadi, Ahmedabad, Gujarat 380015<br>Monday to Saturday, 10 am to 7 pm</address>
+  </div>
+  <div class="foot__white">
+    <img src="assets/img/logo.webp" width="398" height="360" alt="Wedflow" loading="lazy">
+    <form class="find" action="../invoice.php" method="get"><label for="code">Already sent a plan? Open it with your code</label><div><input id="code" name="code" required placeholder="REQ-2026-A1B2C" autocomplete="off"><button class="btn" type="submit">Open</button></div></form>
+    <ul><li><a href="indian.html">Indian weddings</a></li><li><a href="international.html">International weddings</a></li><li><a href="plan.html">Plan your wedding</a></li><li><a href="../vendor/login.php">Vendor login</a></li><li><a href="../admin/login.php">Admin login</a></li><li><a href="credits.html">Photo credits</a></li></ul>
+    <p>© 2026 Wedflow</p>
+  </div>
+</footer>
+<script src="assets/js/dorang.js"></script>
+</body>
+</html>
